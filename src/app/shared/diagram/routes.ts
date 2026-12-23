@@ -3,11 +3,12 @@ import { Language } from '../../core/language';
 import { RoutesData } from '../../data/diagrams/types';
 import { DiagramBox } from './diagram-box';
 import { MediaIconView } from './media-icon';
+import { Part } from './part';
 
 /** Rows that show what goes in, what works on it and what comes out. */
 @Component({
   selector: 'app-diagram-routes',
-  imports: [DiagramBox, MediaIconView],
+  imports: [DiagramBox, MediaIconView, Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let d = data();
@@ -18,9 +19,9 @@ import { MediaIconView } from './media-icon';
     </div>
     <ul>
       @for (row of d.rows; track $index) {
-        <li>
+        <li [appPart]="$index">
           <span class="media from"><app-media-icon [icon]="row.from.icon" />{{ language.pick(row.from.label) }}</span>
-          <app-diagram-box [box]="row.via" />
+          <app-diagram-box class="glow" [box]="row.via" />
           <span class="media to"><app-media-icon [icon]="row.to.icon" />{{ language.pick(row.to.label) }}</span>
         </li>
       }
@@ -74,6 +75,20 @@ import { MediaIconView } from './media-icon';
       text-align: center;
       transform: translateY(-50%);
       content: '→' / '';
+    }
+    /* In, through, out: one after the other. */
+    .is-on .media,
+    .is-on app-diagram-box::before {
+      animation: pass 0.5s ease-out backwards;
+    }
+    .is-on .to {
+      animation-delay: 0.6s;
+    }
+    @keyframes pass {
+      from {
+        opacity: 0;
+        translate: -18px 0;
+      }
     }
     @container (max-width: 560px) {
       .heads {

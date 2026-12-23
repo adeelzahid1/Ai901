@@ -3,26 +3,27 @@ import { Language } from '../../core/language';
 import { PictureData } from '../../data/diagrams/types';
 import { DiffusionPicture } from './diffusion-picture';
 import { INVOICE_STAGES, InvoicePicture } from './invoice-picture';
+import { Part } from './part';
 import { VISION_VIEWS, VisionPicture } from './vision-picture';
 
 /** Drawn panels with a title and a text below each one. */
 @Component({
   selector: 'app-diagram-picture',
-  imports: [VisionPicture, DiffusionPicture, InvoicePicture],
+  imports: [VisionPicture, DiffusionPicture, InvoicePicture, Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ol [style.--cols]="columns()" [class.pages]="data().picture === 'invoice'">
       @for (panel of panels(); track $index) {
-        <li>
+        <li [appPart]="$index">
           @switch (data().picture) {
             @case ('vision') {
-              <app-vision-picture [view]="panel.view" />
+              <app-vision-picture class="glow" [view]="panel.view" />
             }
             @case ('diffusion') {
-              <app-diffusion-picture [noise]="panel.noise" />
+              <app-diffusion-picture class="glow" [noise]="panel.noise" />
             }
             @case ('invoice') {
-              <app-invoice-picture [stage]="panel.stage" />
+              <app-invoice-picture class="glow" [stage]="panel.stage" />
             }
           }
           <strong>{{ language.pick(panel.title) }}</strong>

@@ -1,19 +1,21 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Language } from '../../core/language';
 import { MapData } from '../../data/diagrams/types';
+import { Part } from './part';
 
 /** Words as points on a plane, in groups. */
 @Component({
   selector: 'app-diagram-word-map',
+  imports: [Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="map">
-      @for (group of data().groups; track $index) {
-        <div class="group" [style.left.%]="group.x" [style.top.%]="group.y">
+      @for (group of data().groups; track $index; let g = $index) {
+        <div class="group glow" [appPart]="g" [style.left.%]="group.x" [style.top.%]="group.y">
           <strong>{{ language.pick(group.label) }}</strong>
         </div>
         @for (point of group.points; track $index) {
-          <span class="point" [style.left.%]="point.x" [style.top.%]="point.y">{{ language.pick(point.label) }}</span>
+          <span class="point" [appPart]="g" [style.left.%]="point.x" [style.top.%]="point.y">{{ language.pick(point.label) }}</span>
         }
       }
     </div>
@@ -36,10 +38,13 @@ import { MapData } from '../../data/diagrams/types';
       background: var(--accent-soft);
       transform: translate(-50%, -50%);
     }
+    .group.glow.is-on {
+      animation: none;
+    }
     .group strong {
       position: absolute;
       right: 0;
-      bottom: 100%;
+      bottom: calc(100% + 5px);
       left: 0;
       color: var(--muted);
       font-size: 0.85rem;
@@ -54,6 +59,17 @@ import { MapData } from '../../data/diagrams/types';
       line-height: 1;
       white-space: nowrap;
       transform: translateY(-50%);
+    }
+    .point.is-on::before {
+      animation: drop 0.6s ease-out;
+    }
+    @keyframes drop {
+      from {
+        scale: 0;
+      }
+      60% {
+        scale: 1.7;
+      }
     }
     .point::before {
       width: 9px;

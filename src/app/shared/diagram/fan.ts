@@ -2,21 +2,24 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { Language } from '../../core/language';
 import { FanData } from '../../data/diagrams/types';
 import { DiagramBox } from './diagram-box';
+import { Part } from './part';
 
 /** One start, several ways next to each other, and often one end. */
 @Component({
   selector: 'app-diagram-fan',
-  imports: [DiagramBox],
+  imports: [DiagramBox, Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let d = data();
+    @let first = d.source ? 1 : 0;
     @if (d.source; as source) {
-      <app-diagram-box class="end" [box]="source" />
+      <app-diagram-box class="end glow" [appPart]="0" [box]="source" />
     }
     <ul [class.from]="d.source" [class.to]="d.targets" [style.--n]="d.branches.length">
       @for (branch of d.branches; track $index) {
+        <!-- The lines are no parts: they hold the diagram together in every step. -->
         <li>
-          <div class="branch">
+          <div class="branch glow" [appPart]="first + $index">
             <strong>{{ language.pick(branch.title) }}</strong>
             @if (branch.text; as text) {
               <span>{{ language.pick(text) }}</span>
@@ -29,8 +32,8 @@ import { DiagramBox } from './diagram-box';
       }
     </ul>
     @for (target of d.targets ?? []; track $index) {
-      <span class="down" aria-hidden="true">↓</span>
-      <app-diagram-box class="end" [box]="target" />
+      <span class="down" aria-hidden="true" [appPart]="first + d.branches.length + $index">↓</span>
+      <app-diagram-box class="end glow" [appPart]="first + d.branches.length + $index" [box]="target" />
     }
   `,
   styles: `
@@ -157,6 +160,12 @@ import { DiagramBox } from './diagram-box';
         left: 0;
         width: 18px;
         height: 0;
+      }
+    }
+    /* With "One step at a time" the lines to the end come with the end. */
+    @media screen {
+      :host-context(.single) .to:has(~ .is-ahead) li::after {
+        visibility: hidden;
       }
     }
   `,

@@ -20,11 +20,16 @@
       ],
       "flows": [
         { "title": {"en":"Image classification with a CNN","ro":"CNN se image classification"}, "steps": [
-          { "title": "Filters", "text": {"en":"extract feature maps","ro":"feature maps nikalte hain"} },
-          { "title": "Pooling", "text": {"en":"keeps the key features","ro":"aham features rakhti hai"} },
-          { "title": "Flattening", "text": {"en":"one list of values","ro":"values ki ek list"} },
-          { "title": "Fully connected network", "text": {"en":"combines the values","ro":"values ko jorta hai"} },
-          { "title": "Softmax", "text": {"en":"a probability per class","ro":"har class ki probability"} }
+          { "title": "Filters", "text": {"en":"extract feature maps","ro":"feature maps nikalte hain"},
+            "say": {"en":"Their weights start at random. Training finds out which filters help.","ro":"In ke weights be-tarteeb shuru hote hain. Training batati hai ke kaunse filters kaam ke hain."} },
+          { "title": "Pooling", "text": {"en":"keeps the key features","ro":"aham features rakhti hai"},
+            "say": {"en":"The maps get smaller, so there is less to calculate.","ro":"Maps chhote ho jate hain, is liye hisaab kam hota hai."} },
+          { "title": "Flattening", "text": {"en":"one list of values","ro":"values ki ek list"},
+            "say": {"en":"The next part reads a simple list and not a grid.","ro":"Agla hissa seedhi list parhta hai, grid nahi."} },
+          { "title": "Fully connected network", "text": {"en":"combines the values","ro":"values ko jorta hai"},
+            "say": {"en":"Here the features come together: wheels plus windows suggest a car.","ro":"Yahan features milte hain: pahiye aur khirkiyan gaari ka ishara dete hain."} },
+          { "title": "Softmax", "text": {"en":"a probability per class","ro":"har class ki probability"},
+            "say": {"en":"The probabilities add up to 1. In training, the difference to the label is the loss.","ro":"Tamam imkaan mil kar 1 bante hain. Training mein label se farq loss hai."} }
         ] }
       ],
       "terms": [

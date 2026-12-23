@@ -8,10 +8,14 @@
   "flow": {
     "title": {"en":"Four steps to a safer app","ro":"Mehfooz app ke chaar qadam"},
     "steps": [
-      { "title": "Map", "text": {"en":"Which harms are possible?","ro":"Kaunse nuqsan mumkin hain?"} },
-      { "title": "Measure", "text": {"en":"Test with bad inputs","ro":"Kharab inputs se test"} },
-      { "title": "Mitigate", "text": "Guardrails, prompts, design" },
-      { "title": "Manage", "text": {"en":"Monitor, respond, roll back","ro":"Nigrani, jawab, wapsi"} }
+      { "title": "Map", "text": {"en":"Which harms are possible?","ro":"Kaunse nuqsan mumkin hain?"},
+        "say": {"en":"Start with what the system is for, and where it must not be used.","ro":"Is se shuru karein ke system kis liye hai, aur kahan istemal nahi hona chahiye."} },
+      { "title": "Measure", "text": {"en":"Test with bad inputs","ro":"Kharab inputs se test"},
+        "say": {"en":"Attack your own system: jailbreaks, hidden instructions, nonsense. Count how often it fails.","ro":"Apne system par khud hamla karein: jailbreaks, chhupi hidayat, be-matlab input. Ginein ke kitni dafa nakaam hua."} },
+      { "title": "Mitigate", "text": "Guardrails, prompts, design",
+        "say": {"en":"Several layers help more than one. A guardrail does not replace a clear system message.","ro":"Kai tahein ek se behtar hain. Guardrail wazeh system message ki jagah nahi leta."} },
+      { "title": "Manage", "text": {"en":"Monitor, respond, roll back","ro":"Nigrani, jawab, wapsi"},
+        "say": {"en":"Data changes over time (drift). Decide before the launch who reacts.","ro":"Data waqt ke saath badalta hai (drift). Launch se pehle tay karein ke jawabi kaam kaun karega."} }
     ]
   },
   "diagrams": ["guardrail-path", "guardrail-levels"],

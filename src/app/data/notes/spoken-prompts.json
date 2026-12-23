@@ -9,11 +9,16 @@
   "flow": {
     "title": {"en":"One spoken question","ro":"Ek bola hua sawal"},
     "steps": [
-      { "title": "Record", "text": {"en":"WAV or MP3","ro":"WAV ya MP3"} },
-      { "title": "Encode", "text": "base64" },
-      { "title": {"en":"Send","ro":"Bhejein"}, "text": "input_audio + modalities" },
-      { "title": "Model", "text": {"en":"Hears and answers","ro":"Sunta aur jawab deta hai"} },
-      { "title": {"en":"Decode and play","ro":"Decode aur chalayein"} }
+      { "title": "Record", "text": {"en":"WAV or MP3","ro":"WAV ya MP3"},
+        "say": {"en":"One finished recording. For a live conversation take the Realtime API instead.","ro":"Ek mukammal recording. Live guftagu ke liye Realtime API lein."} },
+      { "title": "Encode", "text": "base64",
+        "say": {"en":"JSON carries only text, so the sound is written as `base64`.","ro":"JSON mein sirf text jata hai, is liye awaaz `base64` mein likhi jati hai."} },
+      { "title": {"en":"Send","ro":"Bhejein"}, "text": "input_audio + modalities",
+        "say": {"en":"`modalities` says what comes back. For speech you also choose a voice and a format.","ro":"`modalities` batata hai ke kya wapas aaye. Awaaz ke liye voice aur format bhi chunein."} },
+      { "title": "Model", "text": {"en":"Hears and answers","ro":"Sunta aur jawab deta hai"},
+        "say": {"en":"No transcription in between. Audio tokens cost more than text tokens.","ro":"Beech mein transcription nahi. Audio tokens text tokens se mehnge hain."} },
+      { "title": {"en":"Decode and play","ro":"Decode aur chalayein"},
+        "say": {"en":"The answer is `base64` again, and a transcript comes with it.","ro":"Jawab phir `base64` hai, aur saath transcript bhi aata hai."} }
     ]
   },
   "diagrams": ["voice-ways"],
@@ -29,9 +34,12 @@
       ],
       "flows": [
         { "title": {"en":"The chain that Voice Live replaces","ro":"Woh chain jis ki jagah Voice Live leta hai"}, "steps": [
-          { "title": "Speech to text", "text": "audio → text" },
-          { "title": {"en":"Model or agent","ro":"Model ya agent"}, "text": {"en":"decides the answer","ro":"jawab tay karta hai"} },
-          { "title": "Text to speech", "text": "text → audio" }
+          { "title": "Speech to text", "text": "audio → text",
+            "say": {"en":"In your own chain you must notice yourself when the speaker has finished.","ro":"Apni chain mein aap ko khud pata lagana hota hai ke bolne wala kab ruka."} },
+          { "title": {"en":"Model or agent","ro":"Model ya agent"}, "text": {"en":"decides the answer","ro":"jawab tay karta hai"},
+            "say": {"en":"It works with the text and not with the sound. You choose the generative model.","ro":"Ye text ke saath kaam karta hai, awaaz ke saath nahi. Generative model aap chunte hain."} },
+          { "title": "Text to speech", "text": "text → audio",
+            "say": {"en":"Voice Live does all three in one API, and it also handles interruptions.","ro":"Voice Live teenon kaam ek API mein karta hai, aur beech mein bolna bhi sambhalta hai."} }
         ] }
       ]
     }

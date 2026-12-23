@@ -9,12 +9,18 @@
   "flow": {
     "title": {"en":"From catalog to app","ro":"Catalog se app tak"},
     "steps": [
-      { "title": "Project" },
-      { "title": "Catalog", "text": {"en":"Compare models","ro":"Models muqabla"} },
-      { "title": "Deploy", "text": {"en":"Name, type, capacity","ro":"Naam, type, capacity"} },
-      { "title": "Playground", "text": "Prompt, parameters" },
-      { "title": "Evaluate", "text": "Dataset, metrics" },
-      { "title": "Guardrails", "text": {"en":"Then use in the app","ro":"Phir app mein"} }
+      { "title": "Project",
+        "say": {"en":"It belongs to a Foundry resource and holds your agents, files and evaluations.","ro":"Ye Foundry resource ka hissa hai aur aap ke agents, files aur evaluations rakhta hai."} },
+      { "title": "Catalog", "text": {"en":"Compare models","ro":"Models muqabla"},
+        "say": {"en":"The numbers come from public tests. Use them for a short list and not for the decision.","ro":"Numbers public tests se aate hain. In se short list banayein, faisla nahi."} },
+      { "title": "Deploy", "text": {"en":"Name, type, capacity","ro":"Naam, type, capacity"},
+        "say": {"en":"Your app calls the name that you choose here, not the name of the model.","ro":"App us naam ko call karti hai jo aap yahan chunte hain, model ke naam ko nahi."} },
+      { "title": "Playground", "text": "Prompt, parameters",
+        "say": {"en":"What you try here does not change your app. Copy the good settings into the code.","ro":"Yahan ki koshish app ko nahi badalti. Achi settings code mein copy karein."} },
+      { "title": "Evaluate", "text": "Dataset, metrics",
+        "say": {"en":"A model acts as the judge, so this costs tokens. Run the same test before and after a change.","ro":"Ek model judge banta hai, is liye tokens lagte hain. Tabdeeli se pehle aur baad wohi test chalayein."} },
+      { "title": "Guardrails", "text": {"en":"Then use in the app","ro":"Phir app mein"},
+        "say": {"en":"They check input and output. High is the strictest level: it blocks low severity too.","ro":"Ye input aur output jaanchte hain. High sab se sakht level hai: low severity bhi block karta hai."} }
     ]
   },
   "diagrams": ["guardrail-levels", "roles-matrix"],

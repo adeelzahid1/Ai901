@@ -9,11 +9,16 @@
   "flow": {
     "title": {"en":"From question to answer with RAG","ro":"RAG ke saath sawal se jawab tak"},
     "steps": [
-      { "title": {"en":"Question","ro":"Sawal"} },
-      { "title": "Embedding", "text": {"en":"Meaning as numbers","ro":"Matlab numbers mein"} },
-      { "title": "Retrieve", "text": {"en":"Best passages from the index","ro":"Index se behtareen hisse"} },
-      { "title": "Augment", "text": {"en":"Question + passages","ro":"Sawal + hisse"} },
-      { "title": "Generate", "text": {"en":"Answer with sources","ro":"Sources ke saath jawab"} }
+      { "title": {"en":"Question","ro":"Sawal"},
+        "say": {"en":"Without RAG the model answers only from its training, and that ends at the cutoff date.","ro":"RAG ke baghair model sirf training se jawab deta hai, aur woh cutoff date par khatam hoti hai."} },
+      { "title": "Embedding", "text": {"en":"Meaning as numbers","ro":"Matlab numbers mein"},
+        "say": {"en":"The question must use the same embedding model as the passages in the index.","ro":"Sawal ko wohi embedding model chahiye jo index ke hisson ke liye tha."} },
+      { "title": "Retrieve", "text": {"en":"Best passages from the index","ro":"Index se behtareen hisse"},
+        "say": {"en":"The nearest vectors win. Return only passages that this user may read.","ro":"Qareeb tareen vectors jeette hain. Sirf woh hissay dein jo ye user parh sakta hai."} },
+      { "title": "Augment", "text": {"en":"Question + passages","ro":"Sawal + hisse"},
+        "say": {"en":"The passages go into the prompt. The model itself does not change.","ro":"Hissay prompt mein jate hain. Model khud nahi badalta."} },
+      { "title": "Generate", "text": {"en":"Answer with sources","ro":"Sources ke saath jawab"},
+        "say": {"en":"People can check the sources. The risk of made-up facts is lower, but not zero.","ro":"Log sources dekh sakte hain. Banawati baaton ka khatra kam hai, magar zero nahi."} }
     ]
   },
   "diagrams": ["generate-loop", "next-token", "embeddings-map", "technique-picker"],

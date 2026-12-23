@@ -8,11 +8,16 @@
   "flow": {
     "title": {"en":"From file to data","ro":"File se data tak"},
     "steps": [
-      { "title": "File", "text": "Document, image, audio, video" },
-      { "title": "Content", "text": "OCR, transcript, frames" },
-      { "title": "Structure", "text": "Tables, speakers, scenes" },
-      { "title": "Fields", "text": "Extract, generate, classify" },
-      { "title": {"en":"Check","ro":"Jaanch"}, "text": {"en":"Confidence, people","ro":"Confidence, insan"} }
+      { "title": "File", "text": "Document, image, audio, video",
+        "say": {"en":"Much office work is reading such files. A program cannot use them as they are.","ro":"Daftar ka bohat sa kaam aisi files parhna hai. Program inhein aise istemal nahi kar sakta."} },
+      { "title": "Content", "text": "OCR, transcript, frames",
+        "say": {"en":"The first layer answers only one question: which words and pictures are there?","ro":"Pehli tah sirf ek sawal ka jawab deti hai: kaunse alfaaz aur tasveerein hain?"} },
+      { "title": "Structure", "text": "Tables, speakers, scenes",
+        "say": {"en":"The second layer shows what belongs together, for example the cells of a table row.","ro":"Doosri tah batati hai ke kya cheez saath hai, misaal table ki ek row ke khaane."} },
+      { "title": "Fields", "text": "Extract, generate, classify",
+        "say": {"en":"The third layer gives the meaning: this number is the total of the invoice.","ro":"Teesri tah matlab deti hai: ye number invoice ka total hai."} },
+      { "title": {"en":"Check","ro":"Jaanch"}, "text": {"en":"Confidence, people","ro":"Confidence, insan"},
+        "say": {"en":"An extracted value points to its source, so a check takes seconds. A generated summary needs another check.","ro":"Extract ki hui value apna source dikhati hai, is liye jaanch second leti hai. Generate kiye khulase ko alag jaanch chahiye."} }
     ]
   },
   "diagrams": ["invoice-stages", "confidence-gate"],
@@ -28,18 +33,28 @@
       ],
       "flows": [
         { "title": "OCR", "steps": [
-          { "title": "Input", "text": "scan, photo, PDF page" },
-          { "title": "Preprocessing", "text": "noise, contrast, skew, resolution" },
-          { "title": {"en":"Text regions","ro":"Text ke hissay"}, "text": {"en":"layout and reading order","ro":"layout aur reading order"} },
-          { "title": "Characters", "text": {"en":"recognition with context","ro":"context ke saath pehchan"} },
-          { "title": "Output", "text": "text, positions, confidence" }
+          { "title": "Input", "text": "scan, photo, PDF page",
+            "say": {"en":"A PDF can be only a picture of text. Then a program cannot search it yet.","ro":"PDF sirf text ki tasveer bhi ho sakti hai. Tab program us mein talash nahi kar sakta."} },
+          { "title": "Preprocessing", "text": "noise, contrast, skew, resolution",
+            "say": {"en":"A crooked or dark picture causes wrong characters, and they are hard to repair later.","ro":"Terhi ya andheri tasveer se ghalat characters bante hain, aur baad mein theek karna mushkil hai."} },
+          { "title": {"en":"Text regions","ro":"Text ke hissay"}, "text": {"en":"layout and reading order","ro":"layout aur reading order"},
+            "say": {"en":"Two columns must not be read straight across the page.","ro":"Do columns ko page ke aar paar seedha nahi parhna chahiye."} },
+          { "title": "Characters", "text": {"en":"recognition with context","ro":"context ke saath pehchan"},
+            "say": {"en":"The context helps to tell `0` from `O` and `1` from `l`.","ro":"Context `0` aur `O`, `1` aur `l` mein farq karne mein madad deta hai."} },
+          { "title": "Output", "text": "text, positions, confidence",
+            "say": {"en":"OCR stops here. It says which text exists, not what it means.","ro":"OCR yahan rukta hai. Woh batata hai ke kaunsa text hai, ye nahi ke matlab kya hai."} }
         ] },
         { "title": "Field extraction", "steps": [
-          { "title": "OCR output" },
-          { "title": "Candidates", "text": {"en":"template, trained model or generative AI","ro":"template, train shuda model ya generative AI"} },
-          { "title": "Mapping", "text": "key-value pairs, table headers" },
-          { "title": "Normalization", "text": {"en":"one format for dates and numbers","ro":"tareekh aur numbers ka ek format"} },
-          { "title": "Integration", "text": "database, API, workflow" }
+          { "title": "OCR output",
+            "say": {"en":"Not only the words matter here. The positions are just as important.","ro":"Yahan sirf alfaaz aham nahi. Un ki jagah bhi utni hi aham hai."} },
+          { "title": "Candidates", "text": {"en":"template, trained model or generative AI","ro":"template, train shuda model ya generative AI"},
+            "say": {"en":"“12345” can be an invoice number or a phone number, so there are several candidates.","ro":"“12345” invoice number bhi ho sakta hai aur phone number bhi, is liye kai umeedwar hain."} },
+          { "title": "Mapping", "text": "key-value pairs, table headers",
+            "say": {"en":"The label next to the value decides: “Invoice no.” and 12345 become a pair.","ro":"Value ke saath wala label faisla karta hai: “Invoice no.” aur 12345 jorra bante hain."} },
+          { "title": "Normalization", "text": {"en":"one format for dates and numbers","ro":"tareekh aur numbers ka ek format"},
+            "say": {"en":"“3 May 2026” and “2026-05-03” get the same form. Otherwise sorting and comparing fail.","ro":"“3 May 2026” aur “2026-05-03” ek hi shakal lete hain. Warna tarteeb aur muqabla nahi hota."} },
+          { "title": "Integration", "text": "database, API, workflow",
+            "say": {"en":"Values with a low confidence go to a person before they are saved.","ro":"Kam confidence wali values save hone se pehle insan ke paas jati hain."} }
         ] }
       ],
       "terms": [

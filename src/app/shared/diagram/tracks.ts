@@ -3,24 +3,26 @@ import { Language } from '../../core/language';
 import { TracksData } from '../../data/diagrams/types';
 import { DiagramBox } from './diagram-box';
 import { FlowSteps } from './flow-steps';
+import { Part } from './part';
 
 /** Two flows with a shared part between them. */
 @Component({
   selector: 'app-diagram-tracks',
-  imports: [DiagramBox, FlowSteps],
+  imports: [DiagramBox, FlowSteps, Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let d = data();
+    @let middle = d.first.steps.length;
     <section>
       <h3>{{ language.pick(d.first.title) }}</h3>
       <app-flow-steps [steps]="d.first.steps" />
     </section>
-    <span class="down" aria-hidden="true">↓</span>
-    <app-diagram-box [box]="d.shared" />
-    <span class="down" aria-hidden="true">↓</span>
+    <span class="down" aria-hidden="true" [appPart]="middle">↓</span>
+    <app-diagram-box class="glow" [appPart]="middle" [box]="d.shared" />
+    <span class="down" aria-hidden="true" [appPart]="middle + 1">↓</span>
     <section>
       <h3>{{ language.pick(d.second.title) }}</h3>
-      <app-flow-steps [steps]="d.second.steps" />
+      <app-flow-steps [steps]="d.second.steps" [offset]="middle + 1" />
     </section>
   `,
   styles: `

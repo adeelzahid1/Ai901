@@ -9,11 +9,16 @@
   "flow": {
     "title": {"en":"One turn of a chat client","ro":"Chat client ka ek turn"},
     "steps": [
-      { "title": {"en":"Read input","ro":"Input parhein"} },
-      { "title": {"en":"Add history","ro":"History shamil"}, "text": {"en":"Messages or response ID","ro":"Messages ya response ID"} },
-      { "title": {"en":"Call the deployment","ro":"Deployment call"}, "text": {"en":"With Entra ID","ro":"Entra ID ke saath"} },
-      { "title": {"en":"Show the answer","ro":"Jawab dikhayein"}, "text": {"en":"Or stream it","ro":"Ya stream"} },
-      { "title": {"en":"Save the turn","ro":"Turn save"} }
+      { "title": {"en":"Read input","ro":"Input parhein"},
+        "say": {"en":"Catch empty or very long input here, before it costs tokens.","ro":"Khaali ya bohat lamba input yahin pakrein, tokens kharch hone se pehle."} },
+      { "title": {"en":"Add history","ro":"History shamil"}, "text": {"en":"Messages or response ID","ro":"Messages ya response ID"},
+        "say": {"en":"The model has no memory. Without this step it does not understand “and how much is it?”","ro":"Model ki koi yaad nahi. Is qadam ke baghair woh “aur us ki qeemat?” nahi samajhta."} },
+      { "title": {"en":"Call the deployment","ro":"Deployment call"}, "text": {"en":"With Entra ID","ro":"Entra ID ke saath"},
+        "say": {"en":"On `429` wait 1, 2, 4, 8 seconds and try again. After a block by the content filter a retry does not help.","ro":"`429` par 1, 2, 4, 8 second ruk kar dobara koshish karein. Content filter ke block par retry se faida nahi."} },
+      { "title": {"en":"Show the answer","ro":"Jawab dikhayein"}, "text": {"en":"Or stream it","ro":"Ya stream"},
+        "say": {"en":"Streaming does not make the model faster, but people see the first words at once.","ro":"Streaming model ko tez nahi karti, magar log pehle alfaaz foran dekhte hain."} },
+      { "title": {"en":"Save the turn","ro":"Turn save"},
+        "say": {"en":"Chat Completions: append the answer with the role `assistant`. Responses API: keep the ID.","ro":"Chat Completions: jawab `assistant` role ke saath shamil karein. Responses API: ID rakhein."} }
     ]
   },
   "diagrams": ["chat-lanes", "chat-history", "error-gates"],

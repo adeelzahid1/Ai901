@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Language } from '../../core/language';
 import { LanesData } from '../../data/diagrams/types';
+import { Part } from './part';
 
 /**
  * Messages between two or three sides, from top to bottom. With three sides on a phone the arrows
@@ -8,6 +9,7 @@ import { LanesData } from '../../data/diagrams/types';
  */
 @Component({
   selector: 'app-diagram-lanes',
+  imports: [Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="lanes" [class.many]="data().actors.length > 2" [style.--n]="data().actors.length">
@@ -19,6 +21,7 @@ import { LanesData } from '../../data/diagrams/types';
       <ol>
         @for (m of messages(); track $index) {
           <li
+            [appPart]="$index"
             [class.back]="m.to < m.from"
             [class.reply]="m.reply"
             [class.self]="m.to === m.from"
@@ -26,7 +29,7 @@ import { LanesData } from '../../data/diagrams/types';
             [style.--span]="m.span"
           >
             <span class="who">{{ m.who }}</span>
-            <span class="text">
+            <span class="text glow">
               @if (m.repeat) {
                 <span class="again" aria-hidden="true">↺</span>
               }
@@ -101,7 +104,35 @@ import { LanesData } from '../../data/diagrams/types';
       border-left-color: transparent;
     }
     .text {
+      padding: 0 4px;
+      border-radius: 4px;
       background: var(--surface);
+    }
+    .is-on .text {
+      background: var(--accent-soft);
+    }
+    /* The message travels from the sender to the receiver. */
+    .is-on:not(.self) {
+      animation: travel 0.9s ease-out;
+    }
+    .is-on.back {
+      animation-name: travel-back;
+    }
+    @keyframes travel {
+      from {
+        clip-path: inset(-4px 100% -12px 0);
+      }
+      to {
+        clip-path: inset(-4px 0 -12px 0);
+      }
+    }
+    @keyframes travel-back {
+      from {
+        clip-path: inset(-4px 0 -12px 100%);
+      }
+      to {
+        clip-path: inset(-4px 0 -12px 0);
+      }
     }
     .self {
       width: calc(100% / var(--n) - 16px);
@@ -156,8 +187,15 @@ import { LanesData } from '../../data/diagrams/types';
       .many li::after {
         content: none;
       }
+      /* The whole card lights up here, not only its text. */
+      .many li.is-on {
+        background: var(--accent-soft);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
+      }
       .many .text {
+        padding: 0;
         background: none;
+        box-shadow: none;
       }
       .many .who {
         position: static;

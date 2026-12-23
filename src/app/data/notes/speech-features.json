@@ -8,11 +8,16 @@
   "flow": {
     "title": {"en":"A voice assistant","ro":"Voice assistant"},
     "steps": [
-      { "title": "Microphone" },
-      { "title": "Speech to text", "text": "Recognition" },
-      { "title": "Language model", "text": {"en":"Answer as text","ro":"Text mein jawab"} },
-      { "title": "Text to speech", "text": "Synthesis, SSML" },
-      { "title": "Speaker" }
+      { "title": "Microphone",
+        "say": {"en":"Noise at this point makes every later step worse.","ro":"Yahan ka shor baad ke har qadam ko kharab karta hai."} },
+      { "title": "Speech to text", "text": "Recognition",
+        "say": {"en":"Somebody is speaking live, so this is real-time transcription, not fast or batch.","ro":"Koi live bol raha hai, is liye ye real-time transcription hai, fast ya batch nahi."} },
+      { "title": "Language model", "text": {"en":"Answer as text","ro":"Text mein jawab"},
+        "say": {"en":"It gets only text. The tone of the voice is already lost.","ro":"Isay sirf text milta hai. Awaaz ka lehja pehle hi kho chuka hai."} },
+      { "title": "Text to speech", "text": "Synthesis, SSML",
+        "say": {"en":"The voice must fit the language of the text. An English voice reads Urdu badly.","ro":"Voice text ki zabaan ke mutabiq honi chahiye. English voice Urdu kharab parhti hai."} },
+      { "title": "Speaker",
+        "say": {"en":"Every step added some delay. Voice Live combines the steps in one API.","ro":"Har qadam ne thori der barhayi. Voice Live ye qadam ek API mein jorta hai."} }
     ]
   },
   "diagrams": ["speech-map", "transcription-picker"],
@@ -28,18 +33,28 @@
       ],
       "flows": [
         { "title": "Speech recognition", "steps": [
-          { "title": "Audio capture", "text": {"en":"samples, often 16 kHz","ro":"samples, aksar 16 kHz"} },
-          { "title": "Pre-processing", "text": {"en":"frames become MFCC features","ro":"frames se MFCC features"} },
-          { "title": "Acoustic model", "text": {"en":"features become phonemes","ro":"features se phonemes"} },
-          { "title": "Language model", "text": {"en":"which words fit together","ro":"kaunse alfaaz saath aate hain"} },
-          { "title": "Decoding", "text": {"en":"beam search picks the best sequence","ro":"beam search behtareen tarteeb chunta hai"} },
-          { "title": "Post-processing", "text": {"en":"punctuation, numbers, capitals","ro":"punctuation, numbers, bare huroof"} }
+          { "title": "Audio capture", "text": {"en":"samples, often 16 kHz","ro":"samples, aksar 16 kHz"},
+            "say": {"en":"16 kHz means that the sound is measured 16,000 times per second.","ro":"16 kHz ka matlab hai ke awaaz ek second mein 16,000 dafa naapi jati hai."} },
+          { "title": "Pre-processing", "text": {"en":"frames become MFCC features","ro":"frames se MFCC features"},
+            "say": {"en":"The sound is cut into short frames, and each frame becomes a few numbers.","ro":"Awaaz chhote frames mein bantti hai, aur har frame chand numbers banta hai."} },
+          { "title": "Acoustic model", "text": {"en":"features become phonemes","ro":"features se phonemes"},
+            "say": {"en":"Phonemes are the smallest sounds of a language. They are not letters.","ro":"Phonemes zabaan ki sab se chhoti awaazein hain. Ye huroof nahi hain."} },
+          { "title": "Language model", "text": {"en":"which words fit together","ro":"kaunse alfaaz saath aate hain"},
+            "say": {"en":"“their” and “there” sound the same. Only the other words show which one is right.","ro":"“their” aur “there” ek jaise sunai dete hain. Sirf baqi alfaaz batate hain ke kaunsa sahi hai."} },
+          { "title": "Decoding", "text": {"en":"beam search picks the best sequence","ro":"beam search behtareen tarteeb chunta hai"},
+            "say": {"en":"Beam search keeps several candidate sentences and drops the weak ones on the way.","ro":"Beam search kai mumkina jumlay rakhta hai aur kamzor ko raaste mein chhor deta hai."} },
+          { "title": "Post-processing", "text": {"en":"punctuation, numbers, capitals","ro":"punctuation, numbers, bare huroof"},
+            "say": {"en":"“three p m” becomes “3 PM”. Nobody speaks a comma, so it is added here.","ro":"“three p m” se “3 PM” banta hai. Comma koi nahi bolta, is liye yahan lagaya jata hai."} }
         ] },
         { "title": "Speech synthesis", "steps": [
-          { "title": "Text normalization", "text": {"en":"\"Dr.\" becomes \"Doctor\"","ro":"\"Dr.\" se \"Doctor\""} },
-          { "title": "Linguistic analysis", "text": {"en":"graphemes become phonemes","ro":"graphemes se phonemes"} },
-          { "title": "Prosody generation", "text": {"en":"pitch, duration, pauses","ro":"pitch, duration, waqfay"} },
-          { "title": "Speech synthesis", "text": {"en":"a neural vocoder creates the waveform","ro":"neural vocoder waveform banata hai"} }
+          { "title": "Text normalization", "text": {"en":"\"Dr.\" becomes \"Doctor\"","ro":"\"Dr.\" se \"Doctor\""},
+            "say": {"en":"Numbers, dates and short forms must become words before anybody can speak them.","ro":"Numbers, tareekhein aur mukhtasar alfaaz bolne se pehle poore alfaaz banne chahiyein."} },
+          { "title": "Linguistic analysis", "text": {"en":"graphemes become phonemes","ro":"graphemes se phonemes"},
+            "say": {"en":"Spelling does not tell the sound: “read” is spoken in two ways.","ro":"Spelling se awaaz pata nahi chalti: “read” do tarah bola jata hai."} },
+          { "title": "Prosody generation", "text": {"en":"pitch, duration, pauses","ro":"pitch, duration, waqfay"},
+            "say": {"en":"This is the melody of the sentence. If a voice sounds flat, look here.","ro":"Ye jumlay ki lay hai. Awaaz be-jaan lage to yahan dekhein."} },
+          { "title": "Speech synthesis", "text": {"en":"a neural vocoder creates the waveform","ro":"neural vocoder waveform banata hai"},
+            "say": {"en":"Only this last stage produces sound. Before it there were only descriptions of the sound.","ro":"Sirf ye aakhri marhala awaaz banata hai. Is se pehle awaaz ki sirf tafseel thi."} }
         ] }
       ],
       "terms": [

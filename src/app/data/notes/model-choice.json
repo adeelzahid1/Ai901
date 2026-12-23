@@ -8,11 +8,16 @@
   "flow": {
     "title": {"en":"From task to model","ro":"Kaam se model tak"},
     "steps": [
-      { "title": {"en":"Define the task","ro":"Kaam tay karein"}, "text": {"en":"Input, output, languages","ro":"Input, output, zabaanein"} },
-      { "title": {"en":"Filter the catalog","ro":"Catalog filter"}, "text": {"en":"Capability, region","ro":"Salahiyat, region"} },
-      { "title": {"en":"Compare","ro":"Muqabla"}, "text": {"en":"Quality, safety, cost, speed","ro":"Quality, safety, kharcha, raftaar"} },
-      { "title": "Evaluate", "text": {"en":"With your own data","ro":"Apne data par"} },
-      { "title": "Deploy", "text": {"en":"And keep measuring","ro":"Aur naapte rahein"} }
+      { "title": {"en":"Define the task","ro":"Kaam tay karein"}, "text": {"en":"Input, output, languages","ro":"Input, output, zabaanein"},
+        "say": {"en":"Write down what goes in and what must come out. This already rules out most models.","ro":"Likhein ke kya andar jata hai aur kya bahar aana chahiye. Is se zyada tar models nikal jate hain."} },
+      { "title": {"en":"Filter the catalog","ro":"Catalog filter"}, "text": {"en":"Capability, region","ro":"Salahiyat, region"},
+        "say": {"en":"A perfect model does not help when your region does not offer it.","ro":"Behtareen model bekaar hai agar aap ke region mein mojood nahi."} },
+      { "title": {"en":"Compare","ro":"Muqabla"}, "text": {"en":"Quality, safety, cost, speed","ro":"Quality, safety, kharcha, raftaar"},
+        "say": {"en":"Benchmarks use public test sets. They show a direction, not your result.","ro":"Benchmarks public test sets lete hain. Woh simt dikhate hain, aap ka nateeja nahi."} },
+      { "title": "Evaluate", "text": {"en":"With your own data","ro":"Apne data par"},
+        "say": {"en":"50 to 100 of your own cases tell more than a ranking.","ro":"Aap ke apne 50 se 100 cases kisi ranking se zyada batate hain."} },
+      { "title": "Deploy", "text": {"en":"And keep measuring","ro":"Aur naapte rahein"},
+        "say": {"en":"Take the smallest model that is good enough. It can pass difficult cases on to a large one.","ro":"Sab se chhota model lein jo kaafi acha ho. Mushkil cases woh bare model ko de sakta hai."} }
     ]
   },
   "diagrams": ["model-map"],
@@ -41,11 +46,16 @@
       ],
       "flows": [
         { "title": {"en":"Lifecycle stages","ro":"Zindagi ke marahil"}, "steps": [
-          { "title": "Preview", "text": {"en":"experimental","ro":"tajurbati"} },
-          { "title": "Generally available", "text": {"en":"for production","ro":"production ke liye"} },
-          { "title": {"en":"Legacy (optional)","ro":"Legacy (ho bhi sakta hai)"}, "text": {"en":"newer models exist","ro":"naye models maujood"} },
-          { "title": "Deprecated", "text": {"en":"no new customers","ro":"naye customers nahi"} },
-          { "title": "Retired", "text": "410 Gone" }
+          { "title": "Preview", "text": {"en":"experimental","ro":"tajurbati"},
+            "say": {"en":"It can change and may never be released. Use it only for tests.","ro":"Ye badal sakta hai aur shayad kabhi release na ho. Sirf test ke liye lein."} },
+          { "title": "Generally available", "text": {"en":"for production","ro":"production ke liye"},
+            "say": {"en":"The stage for real apps. The end is announced early, so plan the change before that date.","ro":"Asal apps ka marhala. End pehle se bataya jata hai, is liye tareekh se pehle tabdeeli plan karein."} },
+          { "title": {"en":"Legacy (optional)","ro":"Legacy (ho bhi sakta hai)"}, "text": {"en":"newer models exist","ro":"naye models maujood"},
+            "say": {"en":"It still works. Start to evaluate a newer model now.","ro":"Ye abhi chalta hai. Naye model ka evaluation ab shuru karein."} },
+          { "title": "Deprecated", "text": {"en":"no new customers","ro":"naye customers nahi"},
+            "say": {"en":"Customers who use it already can continue until the end date. New ones cannot start.","ro":"Jo customers pehle se istemal karte hain woh aakhri tareekh tak chala sakte hain. Naye shuru nahi kar sakte."} },
+          { "title": "Retired", "text": "410 Gone",
+            "say": {"en":"Every call fails now. An app that nobody changed stops here.","ro":"Ab har call nakaam hai. Jis app ko kisi ne nahi badla woh yahan ruk jati hai."} }
         ] }
       ],
       "terms": [

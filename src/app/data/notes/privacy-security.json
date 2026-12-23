@@ -8,11 +8,16 @@
   "flow": {
     "title": {"en":"Protect data on its way","ro":"Data ki hifazat, qadam ba qadam"},
     "steps": [
-      { "title": {"en":"Collect less","ro":"Kam lein"}, "text": {"en":"Only what is needed","ro":"Sirf zaroori"} },
-      { "title": {"en":"Mask","ro":"Chhupayein"}, "text": "PII detection" },
-      { "title": {"en":"Limit access","ro":"Rasai mehdood"}, "text": "Entra ID, roles" },
-      { "title": "Encrypt", "text": {"en":"In transit, at rest","ro":"Safar aur storage"} },
-      { "title": "Delete", "text": {"en":"After the retention time","ro":"Muddat ke baad"} }
+      { "title": {"en":"Collect less","ro":"Kam lein"}, "text": {"en":"Only what is needed","ro":"Sirf zaroori"},
+        "say": {"en":"Data that you never collected cannot leak.","ro":"Jo data aap ne liya hi nahi woh leak nahi ho sakta."} },
+      { "title": {"en":"Mask","ro":"Chhupayein"}, "text": "PII detection",
+        "say": {"en":"Do this before the text reaches the model or a log.","ro":"Ye text ke model ya log tak pohnchne se pehle karein."} },
+      { "title": {"en":"Limit access","ro":"Rasai mehdood"}, "text": "Entra ID, roles",
+        "say": {"en":"A key in the source code gives everybody full access. Entra ID tokens expire and are limited by roles.","ro":"Source code mein key sab ko poora access deti hai. Entra ID tokens khatam hote hain aur roles se mehdood hain."} },
+      { "title": "Encrypt", "text": {"en":"In transit, at rest","ro":"Safar aur storage"},
+        "say": {"en":"Whoever steals the file or listens on the network can read nothing.","ro":"Jo file churaye ya network sunay woh kuch nahi parh sakta."} },
+      { "title": "Delete", "text": {"en":"After the retention time","ro":"Muddat ke baad"},
+        "say": {"en":"Do not forget the copies: logs, prompts and evaluation data contain personal data too.","ro":"Copies na bhoolein: logs, prompts aur evaluation data mein bhi zaati data hota hai."} }
     ]
   },
   "diagrams": ["error-gates"],

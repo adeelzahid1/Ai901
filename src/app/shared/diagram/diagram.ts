@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { diagramById } from '../../data/diagrams';
+import { diagramById, walkOf } from '../../data/diagrams';
 import { Anatomy } from './anatomy';
 import { Bars } from './bars';
 import { DiagramFrame } from './diagram-frame';
@@ -22,7 +22,7 @@ import { WordMap } from './word-map';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (diagram(); as d) {
-      <app-diagram-frame [title]="d.title" [caption]="d.caption">
+      <app-diagram-frame [title]="d.title" [caption]="d.caption" [walk]="walk()">
         @switch (d.kind) {
           @case ('flow') {
             <app-flow-steps [steps]="d.steps" />
@@ -71,4 +71,5 @@ import { WordMap } from './word-map';
 export class Diagram {
   readonly id = input.required<string>();
   protected readonly diagram = computed(() => diagramById(this.id()));
+  protected readonly walk = computed(() => walkOf(this.id()));
 }

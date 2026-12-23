@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { LessonText } from '../../data/lessons';
 import { FlowStep } from '../../data/notes';
 import { DiagramFrame } from './diagram-frame';
@@ -10,7 +10,7 @@ import { FlowSteps } from './flow-steps';
   imports: [DiagramFrame, FlowSteps],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-diagram-frame [title]="title()">
+    <app-diagram-frame [title]="title()" [walk]="walk()">
       <app-flow-steps [steps]="steps()" />
     </app-diagram-frame>
   `,
@@ -18,4 +18,5 @@ import { FlowSteps } from './flow-steps';
 export class FlowDiagram {
   readonly title = input.required<LessonText>();
   readonly steps = input.required<FlowStep[]>();
+  protected readonly walk = computed(() => this.steps().flatMap((s, i) => (s.say ? [{ text: s.say, on: [i] }] : [])));
 }

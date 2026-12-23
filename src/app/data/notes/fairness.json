@@ -8,11 +8,16 @@
   "flow": {
     "title": {"en":"Find and reduce bias","ro":"Bias dhoondna aur kam karna"},
     "steps": [
-      { "title": {"en":"Check the data","ro":"Data dekhein"}, "text": {"en":"Who is missing?","ro":"Kaun nahi hai?"} },
-      { "title": {"en":"Split the results","ro":"Nateeje baantein"}, "text": {"en":"Per group","ro":"Har group ke"} },
-      { "title": {"en":"Compare","ro":"Muqabla karein"}, "text": {"en":"Error and approval rates","ro":"Ghalti aur manzoori ki shareh"} },
-      { "title": {"en":"Fix","ro":"Theek karein"}, "text": "Data, features, thresholds" },
-      { "title": {"en":"Monitor","ro":"Nigrani"}, "text": {"en":"After launch too","ro":"Launch ke baad bhi"} }
+      { "title": {"en":"Check the data","ro":"Data dekhein"}, "text": {"en":"Who is missing?","ro":"Kaun nahi hai?"},
+        "say": {"en":"A group that is missing from the data often gets worse results later.","ro":"Jo group data mein nahi, us ko baad mein aksar kharab nateeje milte hain."} },
+      { "title": {"en":"Split the results","ro":"Nateeje baantein"}, "text": {"en":"Per group","ro":"Har group ke"},
+        "say": {"en":"One average for everybody hides small groups.","ro":"Sab ka ek average chhote groups ko chhupa deta hai."} },
+      { "title": {"en":"Compare","ro":"Muqabla karein"}, "text": {"en":"Error and approval rates","ro":"Ghalti aur manzoori ki shareh"},
+        "say": {"en":"Equal approval and equal errors can contradict each other. Choose one and write down why.","ro":"Barabar manzoori aur barabar ghalti aapas mein takra sakti hain. Ek chunein aur wajah likhein."} },
+      { "title": {"en":"Fix","ro":"Theek karein"}, "text": "Data, features, thresholds",
+        "say": {"en":"Deleting the column “gender” is not enough: other columns can give it away.","ro":"Sirf “gender” column hatana kaafi nahi: doosre columns se bhi pata chal sakta hai."} },
+      { "title": {"en":"Monitor","ro":"Nigrani"}, "text": {"en":"After launch too","ro":"Launch ke baad bhi"},
+        "say": {"en":"People and data change, so a fair model can become unfair later.","ro":"Log aur data badalte hain, is liye munsif model baad mein na-insaaf ho sakta hai."} }
     ]
   },
   "diagrams": ["fairness-average", "principles"],

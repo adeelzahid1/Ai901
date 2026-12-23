@@ -13,6 +13,20 @@ export interface Box {
 /** What goes into or comes out of a workload or model. */
 export type MediaIcon = 'text' | 'image' | 'audio' | 'video' | 'file' | 'data' | 'numbers' | 'action';
 
+/** One step of the walk through a diagram. */
+export interface WalkStep {
+  /** Says more than the boxes do: a reason, an example or a trap. Backticks mark code. */
+  text: LessonText;
+  /** The parts that light up, counted in reading order (`partCount` in diagrams.ts). */
+  on: readonly number[];
+}
+
+/** The steps of one diagram. A step that is only a text lights up the part with the same number. */
+export type Walk = (LessonText | WalkStep)[];
+
+/** A step that lights up other parts than the one with its own number. */
+export const at = (on: number[], en: string, ro: string): WalkStep => ({ on, text: { en, ro } });
+
 interface DiagramBase {
   id: string;
   /** Skill whose note explains the diagram best; also decides the study section. */

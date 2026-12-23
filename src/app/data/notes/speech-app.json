@@ -9,11 +9,16 @@
   "flow": {
     "title": {"en":"Recognize one sentence","ro":"Ek jumla pehchanna"},
     "steps": [
-      { "title": "SpeechConfig", "text": "AudioConfig" },
-      { "title": "SpeechRecognizer" },
-      { "title": "recognize_once_async()" },
-      { "title": {"en":"Check reason","ro":"reason dekhein"} },
-      { "title": {"en":"Use text","ro":"Text istemal"} }
+      { "title": "SpeechConfig", "text": "AudioConfig",
+        "say": {"en":"The first says which resource and language, the second which sound: microphone or file.","ro":"Pehla batata hai kaunsa resource aur zabaan, doosra kaunsi awaaz: microphone ya file."} },
+      { "title": "SpeechRecognizer",
+        "say": {"en":"It puts both together. To speak instead of listen, you create a `SpeechSynthesizer`.","ro":"Ye dono ko jorta hai. Sunne ke bajaye bolna ho to `SpeechSynthesizer` banate hain."} },
+      { "title": "recognize_once_async()",
+        "say": {"en":"It hears one utterance, up to a pause. Longer audio needs continuous recognition.","ro":"Ye ek jumla sunta hai, waqfay tak. Lambi audio ko continuous recognition chahiye."} },
+      { "title": {"en":"Check reason","ro":"reason dekhein"},
+        "say": {"en":"`NoMatch`: nothing understandable was heard. `Canceled`: an error, for example a wrong key.","ro":"`NoMatch`: kuch samajh nahi aaya. `Canceled`: error, misaal ghalat key."} },
+      { "title": {"en":"Use text","ro":"Text istemal"},
+        "say": {"en":"Only with `RecognizedSpeech` is there text in `result.text`.","ro":"Sirf `RecognizedSpeech` par `result.text` mein text hota hai."} }
     ]
   },
   "diagrams": ["speech-events"],

@@ -1,6 +1,6 @@
 # Plan
 
-Phases 0-23 are done (0-7: portal, 1,065 questions, accuracy review, CI/CD, Roman Urdu). Phases 8-18 come from
+Phases 0-24 are done (0-7: portal, 1,065 questions, accuracy review, CI/CD, Roman Urdu). Phases 8-18 come from
 a review of the portal from a teacher's point of view. Every step ends with validation, unit tests, a
 build, a browser check, a commit and a check of the live site.
 
@@ -118,3 +118,11 @@ presets, core concepts, exam-day tips, a glossary and tables for endpoints and t
 by section, the main diagram in the short note below an answer, and diagram text in the search. Before that, 20 notes had
 a plain row of boxes, and 9 notes and all lessons had nothing. Also fixed: the top bar no longer takes three rows and no
 longer covers the first links of the sidebars, and the text on primary buttons is readable in dark mode.
+
+## Phase 24 - Diagrams step by step (done)
+
+Every diagram has Play, back and next, a dot per step, "Show all" and "One step at a time". The current part glows, the
+others step back, and a numbered line explains it: 208 lines for the 42 diagrams and 135 for the 28 flows in the notes, in
+both languages. Arrows slide in, messages travel between the lanes, bars grow, frames are drawn around the objects of the
+photo. On phones and low screens only the current line shows, and the buttons stay in view below a tall diagram. Diagrams is
+now a tab of the top bar.

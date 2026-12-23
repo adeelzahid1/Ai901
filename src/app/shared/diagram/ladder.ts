@@ -2,25 +2,26 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { Language } from '../../core/language';
 import { LadderData } from '../../data/diagrams/types';
 import { DiagramBox } from './diagram-box';
+import { Part } from './part';
 
 /** Questions from top to bottom, each with a result at its side. */
 @Component({
   selector: 'app-diagram-ladder',
-  imports: [DiagramBox],
+  imports: [DiagramBox, Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let d = data();
     @let answers = language.ui().answers;
     <ol>
       @for (rung of d.rungs; track $index) {
-        <li>
-          <span class="ask">{{ language.pick(rung.ask) }}</span>
+        <li [appPart]="$index">
+          <span class="ask glow">{{ language.pick(rung.ask) }}</span>
           <span class="hit">{{ d.hit === 'yes' ? answers.yes : answers.no }}</span>
-          <app-diagram-box [box]="rung.then" />
+          <app-diagram-box class="glow" [box]="rung.then" />
           <span class="miss">{{ d.hit === 'yes' ? answers.no : answers.yes }}</span>
         </li>
       }
-      <li class="last"><app-diagram-box [box]="d.last" /></li>
+      <li class="last" [appPart]="d.rungs.length"><app-diagram-box class="glow" [box]="d.last" /></li>
     </ol>
   `,
   styles: `
@@ -67,6 +68,15 @@ import { DiagramBox } from './diagram-box';
     }
     .last app-diagram-box {
       grid-column: 1;
+    }
+    .is-on .hit {
+      animation: answer 0.7s ease-out;
+    }
+    @keyframes answer {
+      from {
+        opacity: 0;
+        translate: -16px 0;
+      }
     }
     @container (max-width: 500px) {
       li {

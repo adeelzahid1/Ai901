@@ -35,6 +35,19 @@ const NOISE = (() => {
     </svg>
   `,
   styles: `
+    :host {
+      display: block;
+      border-radius: 8px;
+    }
+    /* The noise fades to the amount of this step. */
+    :host-context(.is-on) g {
+      animation: clear-up 1.4s ease-out;
+    }
+    @keyframes clear-up {
+      from {
+        opacity: 1;
+      }
+    }
     svg {
       display: block;
       width: 100%;

@@ -9,11 +9,16 @@
   "flow": {
     "title": {"en":"Generate and save","ro":"Banana aur save karna"},
     "steps": [
-      { "title": "Prompt", "text": {"en":"Subject, style, light","ro":"Mauzu, andaz, roshni"} },
-      { "title": "images.generate", "text": "size, quality, n" },
-      { "title": "Filter", "text": {"en":"Input and output","ro":"Input aur output"} },
-      { "title": "Decode", "text": "b64_json" },
-      { "title": "Save", "text": {"en":"PNG or JPEG","ro":"PNG ya JPEG"} }
+      { "title": "Prompt", "text": {"en":"Subject, style, light","ro":"Mauzu, andaz, roshni"},
+        "say": {"en":"Think like a photographer: subject, place, light, camera angle. Change one part at a time.","ro":"Photographer ki tarah sochein: mauzoo, jagah, roshni, camera angle. Ek waqt mein ek hissa badlein."} },
+      { "title": "images.generate", "text": "size, quality, n",
+        "say": {"en":"Take `low` quality for drafts and `high` for the final picture. `n` is the number of pictures.","ro":"Draft ke liye `low` quality, aakhri tasveer ke liye `high`. `n` tasveeron ki tadaad hai."} },
+      { "title": "Filter", "text": {"en":"Input and output","ro":"Input aur output"},
+        "say": {"en":"A blocked request gives an error and no picture. Change the prompt instead of sending it again.","ro":"Block hui request error deti hai, tasveer nahi. Dobara bhejne ke bajaye prompt badlein."} },
+      { "title": "Decode", "text": "b64_json",
+        "say": {"en":"The API returns text and not a file. Saved without decoding, the picture cannot be opened.","ro":"API text deti hai, file nahi. Decode kiye baghair save karein to tasveer nahi khulti."} },
+      { "title": "Save", "text": {"en":"PNG or JPEG","ro":"PNG ya JPEG"},
+        "say": {"en":"The picture carries content credentials that say it was made with AI.","ro":"Tasveer mein content credentials hote hain jo batate hain ke ye AI se bani hai."} }
     ]
   },
   "diagrams": ["diffusion"],
@@ -30,10 +35,14 @@
       ],
       "flows": [
         { "title": {"en":"A video job","ro":"Video job"}, "steps": [
-          { "title": "POST /openai/v1/videos", "text": "model, prompt, size, seconds" },
-          { "title": {"en":"Read the id","ro":"id parhna"} },
-          { "title": {"en":"GET the status","ro":"Status GET karna"}, "text": {"en":"until completed or failed","ro":"completed ya failed tak"} },
-          { "title": {"en":"GET the content","ro":"Content GET karna"}, "text": {"en":"save the MP4 file","ro":"MP4 file save karna"} }
+          { "title": "POST /openai/v1/videos", "text": "model, prompt, size, seconds",
+            "say": {"en":"Rendering takes minutes. The answer holds no video, only an id and a status.","ro":"Rendering mein minute lagte hain. Jawab mein video nahi, sirf id aur status hota hai."} },
+          { "title": {"en":"Read the id","ro":"id parhna"},
+            "say": {"en":"Without the id you cannot find the job again, so save it.","ro":"Id ke baghair job dobara nahi milti, is liye isay save karein."} },
+          { "title": {"en":"GET the status","ro":"Status GET karna"}, "text": {"en":"until completed or failed","ro":"completed ya failed tak"},
+            "say": {"en":"Wait between two requests. `failed` is an end too, so handle it.","ro":"Do requests ke beech rukein. `failed` bhi end hai, is liye isay handle karein."} },
+          { "title": {"en":"GET the content","ro":"Content GET karna"}, "text": {"en":"save the MP4 file","ro":"MP4 file save karna"},
+            "say": {"en":"One more request, because the status answer does not contain the video.","ro":"Ek aur request, kyunke status ke jawab mein video nahi hoti."} }
         ] }
       ],
       "terms": [

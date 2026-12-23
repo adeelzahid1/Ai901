@@ -21,7 +21,7 @@ Domains, official sub-skills, study sections and per-section question targets li
 - **Study** (`/study?s=1.1`): sidebar with every section and an understood/total badge (a section picker below 860px), search, level and filters (not understood, bookmarked, due for review, mistakes), study list with Show answer, bookmarks and "I understand this", 20 at a time, and flashcards with spaced repetition (Again 10 min, Hard max(1, ivl x 1.2) days, Good 1 -> 3 -> ivl x 2.5 days). Cards can be passed without a rating (Previous / Next) and shown full screen. Saved in `ai901-study-v1`.
 - **Lessons** (Study, mode "Lesson", `/study?s=2.3&m=lesson`): one lesson per section with concepts, diagrams, an example, a "which one when" table, key points, exam traps and five check questions (`src/app/data/lessons/`, both languages). Read lessons and results are saved in `ai901-lessons`.
 - **Notes** (`/notes?n=genai-how`): a detailed note for each of the 29 official skills (explanation, diagrams, example, differences, common mistakes, how the exam asks it), three questions per note, a glossary with a filter and a search over all notes and their diagrams (`src/app/data/notes/`, `src/app/data/glossary.json`, both languages). Read notes are saved in `ai901-notes`.
-- **Diagrams** (`/diagrams?s=1.2`, linked from Notes, lessons and Dashboard): every diagram of the lessons and notes on one page, by section. Loops, decision ladders, message lanes, tables, token bars, a map of embeddings and drawn pictures (vision tasks, diffusion, invoice), in both languages, light and dark, down to phone width. See [Diagrams](#diagrams).
+- **Diagrams** (`/diagrams?s=1.2`, a tab of the top bar): every diagram of the lessons and notes on one page, by section. Loops, decision ladders, message lanes, tables, token bars, a map of embeddings and drawn pictures (vision tasks, diffusion, invoice), in both languages, light and dark, down to phone width. Each one can be played step by step: the current part glows, the others step back, and a line below explains why. See [Diagrams](#diagrams).
 - **Cheat sheet** (`/cheat-sheet`, a tab of the top bar): blueprint, numbers, core concepts and the "which one when" tables of all lessons, reference tables, commands, exam traps, exam-day tips and an optional glossary on one page. It can show English, Roman Urdu or both, filter by domain, section and keyword, use presets (core, quick cram, full) and print on A4 (`src/app/data/cheat-sheet.json`).
 - **My notes** (`/my-notes`): own notes at questions (shown with the answer), sections and skill notes, saved in `ai901-own-notes`, with search, edit and delete. The same page saves everything in a backup file and loads it again (merge or replace, checked before use, can be undone once).
 - **Notes at answers**: every shown answer (Study, flashcards, practice, checks, results) opens the short note of its skill with its main diagram in place, and Weak areas link each section to its lesson and each sub-skill to its note.
@@ -99,6 +99,14 @@ Analysis retirement notes, Content Understanding REST flow and reasoning-model p
   readable for screen readers and searchable. `<app-diagram id="generate-loop" />` shows one.
 - Notes, note topics and lessons name their diagrams in a `diagrams` list. The first one of a note is its main diagram.
   The unit tests check that every id exists, every diagram is used and every skill and section has one.
+- **Step by step:** `diagram-frame.ts` holds the current step, Play and the explanations. The lines are in `walks1.ts` and
+  `walks2.ts` (by diagram id), and in `say` for the flows in the notes. A line says more than the box: a reason, an example
+  or a trap. A plain text lights up the part with its own number; `at([5, 0], …)` lights up others. Parts are counted in
+  reading order (`partCount` in `diagrams.ts`), and a drawing marks them with `[appPart]="i"`.
+- Only one diagram plays at a time, nothing starts by itself, and there is no motion with "reduce motion" switched on. The
+  looks of the steps are in `src/styles.css`. The unit tests check that every part lights up and has a line in both languages.
+- `ng serve` can show an old version of a component after a page reload, when only its template or styles have changed.
+  Restart it then.
 - Simple step flows can stay in the note itself (`flow`, `flows`).
 
 ## Development

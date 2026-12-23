@@ -31,14 +31,17 @@ import { Box } from '../../data/diagrams/types';
       background: var(--surface-2);
     }
     :host(.ok) {
+      --glow: var(--ok);
       border-color: var(--ok);
       background: var(--ok-soft);
     }
     :host(.warn) {
+      --glow: var(--warn);
       border-color: var(--warn);
       background: var(--warn-soft);
     }
     :host(.bad) {
+      --glow: var(--bad);
       border-color: var(--bad);
       background: var(--bad-soft);
     }

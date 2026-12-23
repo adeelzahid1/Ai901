@@ -9,11 +9,16 @@
   "flow": {
     "title": {"en":"Build a custom analyzer","ro":"Custom analyzer banana"},
     "steps": [
-      { "title": {"en":"Collect samples","ro":"Namoone jama"} },
-      { "title": {"en":"Define fields","ro":"Fields define"}, "text": {"en":"Name, type, method","ro":"Naam, type, method"} },
-      { "title": "Test", "text": {"en":"Seen and unseen files","ro":"Dekhi aur andekhi files"} },
-      { "title": {"en":"Improve","ro":"Behtar karein"}, "text": "Descriptions, labels" },
-      { "title": {"en":"Build and use","ro":"Build aur istemal"}, "text": {"en":"REST or SDK","ro":"REST ya SDK"} }
+      { "title": {"en":"Collect samples","ro":"Namoone jama"},
+        "say": {"en":"Take different layouts and bad scans too. Keep some files aside for an honest test.","ro":"Mukhtalif layouts aur kharab scans bhi lein. Kuch files sachay test ke liye alag rakhein."} },
+      { "title": {"en":"Define fields","ro":"Fields define"}, "text": {"en":"Name, type, method","ro":"Naam, type, method"},
+        "say": {"en":"`extract` copies a value, `generate` writes one, `classify` picks one from a list.","ro":"`extract` value copy karta hai, `generate` likhta hai, `classify` list se chunta hai."} },
+      { "title": "Test", "text": {"en":"Seen and unseen files","ro":"Dekhi aur andekhi files"},
+        "say": {"en":"Read the Markdown output first: was the text recognized at all?","ro":"Pehle Markdown output parhein: kya text pehchana bhi gaya?"} },
+      { "title": {"en":"Improve","ro":"Behtar karein"}, "text": "Descriptions, labels",
+        "say": {"en":"First sharpen the description, then add labeled examples. Another model comes last.","ro":"Pehle tafseel wazeh karein, phir labeled misaalein dein. Doosra model sab se aakhir mein."} },
+      { "title": {"en":"Build and use","ro":"Build aur istemal"}, "text": {"en":"REST or SDK","ro":"REST ya SDK"},
+        "say": {"en":"Turn on confidence and source. Then people check only the uncertain fields.","ro":"Confidence aur source on karein. Phir log sirf ghair yaqeeni fields dekhte hain."} }
     ]
   },
   "diagrams": ["cu-methods", "confidence-gate"],

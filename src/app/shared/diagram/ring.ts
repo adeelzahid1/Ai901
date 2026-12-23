@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { Language } from '../../core/language';
 import { RingData } from '../../data/diagrams/types';
 import { DiagramBox } from './diagram-box';
+import { Part } from './part';
 
 /** Half width and height of the ring in percent, and its size in pixels for the arrow angles. */
 const RADIUS = { x: 36, y: 39 };
@@ -10,37 +11,42 @@ const SIZE = { width: 700, height: 420 };
 /** Boxes around a center. Phones show them as a list. */
 @Component({
   selector: 'app-diagram-ring',
-  imports: [DiagramBox],
+  imports: [DiagramBox, Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let d = data();
     <div class="ring" [class.loop]="d.loop">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         @if (d.loop) {
-          <ellipse cx="50" cy="50" [attr.rx]="radius.x" [attr.ry]="radius.y" />
+          <!-- A piece of the way lights up with the box it leads to, the last one with the way back. -->
+          @for (a of ways(); track $index) {
+            <path [appPart]="a.part" [attr.d]="a.path" />
+          }
         } @else {
           @for (p of places(); track $index) {
-            <line x1="50" y1="50" [attr.x2]="p.x" [attr.y2]="p.y" />
+            <line [appPart]="$index" x1="50" y1="50" [attr.x2]="p.x" [attr.y2]="p.y" />
           }
         }
       </svg>
       @if (d.loop) {
-        @for (a of arrows(); track $index) {
-          <span class="arrow" aria-hidden="true" [style.left.%]="a.x" [style.top.%]="a.y" [style.rotate.deg]="a.angle"></span>
+        @for (a of ways(); track $index) {
+          <span class="arrow" aria-hidden="true" [appPart]="a.part" [style.left.%]="a.x" [style.top.%]="a.y" [style.rotate.deg]="a.angle"></span>
         }
       }
-      <app-diagram-box class="center" [box]="d.center" />
+      <div class="center"><app-diagram-box class="glow" [appPart]="n()" [box]="d.center" /></div>
       <ol>
         @for (step of d.steps; track $index) {
-          <li [style.left.%]="places()[$index].x" [style.top.%]="places()[$index].y"><app-diagram-box [box]="step" /></li>
+          <li [style.left.%]="places()[$index].x" [style.top.%]="places()[$index].y">
+            <app-diagram-box class="glow" [appPart]="$index" [box]="step" />
+          </li>
         }
       </ol>
     </div>
     @if (d.loop; as again) {
-      <p><span aria-hidden="true">↺</span> {{ language.pick(again) }}</p>
+      <p [appPart]="n() + 2"><span aria-hidden="true">↺</span> {{ language.pick(again) }}</p>
     }
     @if (d.exit; as exit) {
-      <app-diagram-box class="exit" [box]="exit" />
+      <app-diagram-box class="exit glow" [appPart]="n() + 1" [box]="exit" />
     }
   `,
   styles: `
@@ -60,7 +66,7 @@ const SIZE = { width: 700, height: 420 };
       width: 100%;
       height: 100%;
     }
-    ellipse,
+    path,
     line {
       fill: none;
       stroke: var(--accent);
@@ -77,6 +83,21 @@ const SIZE = { width: 700, height: 420 };
       border-width: 7px 0 7px 14px;
       border-left-color: var(--accent);
     }
+    .arrow.is-on {
+      animation: move-on 0.7s ease-out;
+      scale: 1.35;
+    }
+    line.is-on {
+      stroke: var(--accent);
+    }
+    @keyframes move-on {
+      from {
+        scale: 0.2;
+      }
+      60% {
+        scale: 1.8;
+      }
+    }
     ol {
       margin: 0;
       padding: 0;
@@ -86,6 +107,8 @@ const SIZE = { width: 700, height: 420 };
     .center {
       position: absolute;
       width: 27%;
+      border-radius: 8px;
+      background: var(--surface);
       transform: translate(-50%, -50%);
     }
     .center {
@@ -135,22 +158,35 @@ const SIZE = { width: 700, height: 420 };
         content: '↓' / '';
       }
     }
+    /* With "One step at a time" an arrow comes with its box. */
+    @media screen {
+      :host-context(.single) li:has(> .is-ahead)::before {
+        visibility: hidden;
+      }
+    }
   `,
 })
 export class Ring {
   protected readonly language = inject(Language);
-  protected readonly radius = RADIUS;
 
   readonly data = input.required<RingData>();
+  /** Parts: the boxes, then the center (n), the exit (n + 1) and the way back (n + 2). */
+  protected readonly n = computed(() => this.data().steps.length);
 
   /** Clockwise from the top. */
   protected readonly places = computed(() => this.data().steps.map((_, i) => this.at(i)));
-  /** Arrows halfway between two boxes, turned along the ring. */
-  protected readonly arrows = computed(() =>
+  /** The ways between two boxes, each with an arrow in the middle that is turned along the ring. */
+  protected readonly ways = computed(() =>
     this.data().steps.map((_, i) => {
       const angle = this.angle(i + 0.5);
       const along = Math.atan2(RADIUS.y * SIZE.height * Math.cos(angle), -RADIUS.x * SIZE.width * Math.sin(angle));
-      return { ...this.at(i + 0.5), angle: (along * 180) / Math.PI };
+      const [from, to] = [this.at(i), this.at(i + 1)];
+      return {
+        ...this.at(i + 0.5),
+        angle: (along * 180) / Math.PI,
+        path: `M${from.x} ${from.y}A${RADIUS.x} ${RADIUS.y} 0 0 1 ${to.x} ${to.y}`,
+        part: i + 1 < this.n() ? i + 1 : this.n() + 2,
+      };
     }),
   );
 

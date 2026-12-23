@@ -19,10 +19,14 @@
       ],
       "flows": [
         { "title": {"en":"SDK steps","ro":"SDK ke qadam"}, "steps": [
-          { "title": "Client", "text": {"en":"endpoint + key or Entra ID","ro":"endpoint + key ya Entra ID"} },
-          { "title": "begin_analyze", "text": "analyzer + input URL" },
-          { "title": "result()", "text": {"en":"waits for the operation","ro":"operation ka intezar"} },
-          { "title": "contents", "text": {"en":"markdown and fields","ro":"markdown aur fields"} }
+          { "title": "Client", "text": {"en":"endpoint + key or Entra ID","ro":"endpoint + key ya Entra ID"},
+            "say": {"en":"The package is `azure-ai-contentunderstanding`. For production take an Entra ID token instead of a key.","ro":"Package `azure-ai-contentunderstanding` hai. Production mein key ke bajaye Entra ID token lein."} },
+          { "title": "begin_analyze", "text": "analyzer + input URL",
+            "say": {"en":"`begin_` always means a long operation. You get a poller and not the result.","ro":"`begin_` ka matlab hamesha lamba operation hai. Aap ko poller milta hai, nateeja nahi."} },
+          { "title": "result()", "text": {"en":"waits for the operation","ro":"operation ka intezar"},
+            "say": {"en":"In REST you would ask `Operation-Location` again and again. Here the SDK does it for you.","ro":"REST mein aap `Operation-Location` se baar baar poochte. Yahan SDK ye khud karta hai."} },
+          { "title": "contents", "text": {"en":"markdown and fields","ro":"markdown aur fields"},
+            "say": {"en":"`markdown` is good for search and RAG, `fields` for a database.","ro":"`markdown` talash aur RAG ke liye acha hai, `fields` database ke liye."} }
         ] }
       ],
       "terms": [

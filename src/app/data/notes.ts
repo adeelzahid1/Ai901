@@ -4,6 +4,8 @@ import { LessonText } from './lessons';
 export interface FlowStep {
   title: LessonText;
   text?: LessonText;
+  /** What to say about the step when the diagram is shown step by step. */
+  say?: LessonText;
 }
 
 /** A closer look at one subject inside a note, e.g. how text analysis works inside. */

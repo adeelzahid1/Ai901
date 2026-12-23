@@ -8,11 +8,16 @@
   "flow": {
     "title": {"en":"From recording to insight","ro":"Recording se maloomat"},
     "steps": [
-      { "title": "Upload", "text": {"en":"Audio or video","ro":"Audio ya video"} },
-      { "title": "Transcribe", "text": {"en":"Language, speakers","ro":"Zabaan, speakers"} },
-      { "title": "Segment", "text": "Scenes (video)" },
-      { "title": "Fields", "text": {"en":"Summary, topic, mood","ro":"Khulasa, topic, mood"} },
-      { "title": {"en":"Use","ro":"Istemal"}, "text": {"en":"Search, report, CRM","ro":"Talash, report, CRM"} }
+      { "title": "Upload", "text": {"en":"Audio or video","ro":"Audio ya video"},
+        "say": {"en":"Keep the original file and not a compressed copy. Separate channels for agent and customer help.","ro":"Asal file rakhein, compressed copy nahi. Agent aur customer ke alag channels se madad milti hai."} },
+      { "title": "Transcribe", "text": {"en":"Language, speakers","ro":"Zabaan, speakers"},
+        "say": {"en":"The transcript has times (WebVTT), so a reviewer can jump to the right second.","ro":"Transcript mein waqt hota hai (WebVTT), is liye reviewer sahi second par ja sakta hai."} },
+      { "title": "Segment", "text": "Scenes (video)",
+        "say": {"en":"Only for video: key frames and a description per segment. A segment can be one news story.","ro":"Sirf video ke liye: key frames aur har segment ki tafseel. Segment ek khabar bhi ho sakti hai."} },
+      { "title": "Fields", "text": {"en":"Summary, topic, mood","ro":"Khulasa, topic, mood"},
+        "say": {"en":"These values are generated or classified. Nobody says “my mood is negative” in a call.","ro":"Ye values generate ya classify hoti hain. Call mein koi nahi kehta “mera mood negative hai”."} },
+      { "title": {"en":"Use","ro":"Istemal"}, "text": {"en":"Search, report, CRM","ro":"Talash, report, CRM"},
+        "say": {"en":"Supervisors filter the records and listen only to the interesting minutes.","ro":"Supervisors records filter karte hain aur sirf aham minute sunte hain."} }
     ]
   },
   "diagrams": ["cu-map"],

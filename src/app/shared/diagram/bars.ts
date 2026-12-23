@@ -1,14 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Language } from '../../core/language';
 import { BarsData } from '../../data/diagrams/types';
+import { Part } from './part';
 
 /** Small bar charts next to each other, on the same scale from 0 to 100 percent. */
 @Component({
   selector: 'app-diagram-bars',
+  imports: [Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (group of data().groups; track $index) {
-      <section>
+      <section [appPart]="$index">
         <h3>{{ language.pick(group.title) }}</h3>
         @if (group.text; as text) {
           <p>{{ language.pick(text) }}</p>
@@ -70,6 +72,15 @@ import { BarsData } from '../../data/diagrams/types';
       border-radius: 0 4px 4px 0;
       background: var(--accent);
       print-color-adjust: exact;
+    }
+    .is-on .track span {
+      animation: grow 0.9s ease-out;
+      transform-origin: left;
+    }
+    @keyframes grow {
+      from {
+        scale: 0 1;
+      }
     }
     .bad .track span {
       background: var(--bad);

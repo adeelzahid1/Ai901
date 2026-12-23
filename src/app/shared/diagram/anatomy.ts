@@ -1,20 +1,22 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Language } from '../../core/language';
 import { AnatomyData } from '../../data/diagrams/types';
+import { Part } from './part';
 
 /** The named parts of a text, group by group. */
 @Component({
   selector: 'app-diagram-anatomy',
+  imports: [Part],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @for (group of data().groups; track $index) {
+    @for (group of data().groups; track $index; let g = $index) {
       <section [class]="group.tone">
         <h3>{{ language.pick(group.title) }}</h3>
         <dl>
           @for (part of group.parts; track $index) {
-            <div>
+            <div [appPart]="starts()[g] + $index">
               <dt>{{ language.pick(part.label) }}</dt>
-              <dd>{{ language.pick(part.text) }}</dd>
+              <dd class="glow">{{ language.pick(part.text) }}</dd>
             </div>
           }
         </dl>
@@ -84,4 +86,9 @@ export class Anatomy {
   protected readonly language = inject(Language);
 
   readonly data = input.required<AnatomyData>();
+  /** Number of the first part of each group. */
+  protected readonly starts = computed(() => {
+    let next = 0;
+    return this.data().groups.map((g) => (next += g.parts.length) - g.parts.length);
+  });
 }

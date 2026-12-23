@@ -9,11 +9,16 @@
   "flow": {
     "title": {"en":"Calls of the client","ro":"Client ki calls"},
     "steps": [
-      { "title": "Sign in", "text": "DefaultAzureCredential" },
-      { "title": {"en":"Open a conversation","ro":"Conversation kholein"} },
-      { "title": {"en":"Send input","ro":"Input bhejein"}, "text": {"en":"To the agent by name","ro":"Agent ko naam se"} },
-      { "title": {"en":"Show output_text","ro":"output_text dikhayein"} },
-      { "title": {"en":"Repeat, then delete","ro":"Dohrayein, phir delete"} }
+      { "title": "Sign in", "text": "DefaultAzureCredential",
+        "say": {"en":"On your computer it uses your `az login`, in Azure the managed identity. The code stays the same.","ro":"Aap ke computer par ye `az login` leta hai, Azure mein managed identity. Code wohi rehta hai."} },
+      { "title": {"en":"Open a conversation","ro":"Conversation kholein"},
+        "say": {"en":"One conversation per user session. Save its ID: the history stays on the server.","ro":"Har user session ki ek conversation. Us ki ID save karein: history server par rehti hai."} },
+      { "title": {"en":"Send input","ro":"Input bhejein"}, "text": {"en":"To the agent by name","ro":"Agent ko naam se"},
+        "say": {"en":"The client sends no model, no instructions and no tools. They are already in the agent.","ro":"Client na model bhejta hai, na instructions, na tools. Ye sab pehle se agent mein hain."} },
+      { "title": {"en":"Show output_text","ro":"output_text dikhayein"},
+        "say": {"en":"An agent with tools needs longer than a plain model call. Show progress and set a timeout.","ro":"Tools wala agent aam model call se zyada waqt leta hai. Progress dikhayein aur timeout rakhein."} },
+      { "title": {"en":"Repeat, then delete","ro":"Dohrayein, phir delete"},
+        "say": {"en":"Every new question uses the same conversation ID. Delete the conversation when nobody needs it any more.","ro":"Har naya sawal wohi conversation ID leta hai. Jab zaroorat na rahe to conversation delete karein."} }
     ]
   },
   "diagrams": ["function-calling"],

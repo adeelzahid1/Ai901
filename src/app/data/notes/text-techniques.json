@@ -19,10 +19,14 @@
       ],
       "flows": [
         { "title": {"en":"From text to result","ro":"Text se nateeje tak"}, "steps": [
-          { "title": "Tokenize", "text": {"en":"split into words and word parts","ro":"alfaaz aur hisson mein baantna"} },
-          { "title": {"en":"Prepare","ro":"Tayyar karna"}, "text": {"en":"normalize, remove stop words, stem or lemmatize","ro":"normalize, stop words nikalna, stem ya lemmatize"} },
-          { "title": {"en":"Represent","ro":"Numbers banana"}, "text": {"en":"counts, TF-IDF or embeddings","ro":"ginti, TF-IDF ya embeddings"} },
-          { "title": {"en":"Use","ro":"Istemal"}, "text": {"en":"key terms, class, summary, similarity","ro":"aham terms, class, khulasa, mushabihat"} }
+          { "title": "Tokenize", "text": {"en":"split into words and word parts","ro":"alfaaz aur hisson mein baantna"},
+            "say": {"en":"All later steps work with these pieces and not with the whole text.","ro":"Baad ke tamam qadam in tukron ke saath kaam karte hain, poore text ke saath nahi."} },
+          { "title": {"en":"Prepare","ro":"Tayyar karna"}, "text": {"en":"normalize, remove stop words, stem or lemmatize","ro":"normalize, stop words nikalna, stem ya lemmatize"},
+            "say": {"en":"Stop words such as “the” say little. After stemming, “runs” and “running” count as one word.","ro":"“the” jaise stop words kam batate hain. Stemming ke baad “runs” aur “running” ek lafz ginay jate hain."} },
+          { "title": {"en":"Represent","ro":"Numbers banana"}, "text": {"en":"counts, TF-IDF or embeddings","ro":"ginti, TF-IDF ya embeddings"},
+            "say": {"en":"TF-IDF: a word that is in every document gets the score 0, however often it appears.","ro":"TF-IDF: jo lafz har document mein ho us ka score 0 hai, chahe kitni dafa aaye."} },
+          { "title": {"en":"Use","ro":"Istemal"}, "text": {"en":"key terms, class, summary, similarity","ro":"aham terms, class, khulasa, mushabihat"},
+            "say": {"en":"Counting is enough for key terms. For similar meaning you need embeddings.","ro":"Aham alfaaz ke liye ginti kaafi hai. Milte julte matlab ke liye embeddings chahiyein."} }
         ] }
       ],
       "terms": [

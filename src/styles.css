@@ -370,6 +370,55 @@ main {
   overflow-wrap: anywhere;
 }
 
+/*
+ * Diagrams, step by step (shared/diagram): the parts of the current step are bright and glow, the
+ * others step back. With "One step at a time" the later parts are not there yet.
+ */
+.part,
+.glow {
+  transition:
+    opacity 0.4s,
+    box-shadow 0.4s;
+}
+
+.walking .part.is-past {
+  opacity: 0.5;
+}
+
+.walking .part.is-ahead {
+  opacity: 0.32;
+}
+
+.single .part.is-ahead {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.walking .is-on .glow,
+.walking .glow.is-on {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow, var(--accent)) 30%, transparent);
+}
+
+.walking .is-on .glow,
+.walking .glow.is-on {
+  animation: glow-in 0.5s ease-out;
+}
+
+@keyframes glow-in {
+  50% {
+    scale: 1.04;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  figure *,
+  figure *::before,
+  figure *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Full-screen flashcards cover the page, so it must not scroll behind them. */
 html:has(app-flashcards.full) {
   overflow: hidden;
@@ -404,5 +453,15 @@ html:has(app-flashcards.full) {
 
   .no-print {
     display: none !important;
+  }
+
+  .walking .part.part {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .walking .part .glow,
+  .walking .glow.part {
+    box-shadow: none;
   }
 }

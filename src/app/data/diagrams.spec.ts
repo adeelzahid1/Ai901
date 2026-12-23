@@ -1,6 +1,8 @@
-import { DIAGRAMS, diagramById, diagramTexts } from './diagrams';
+import { DIAGRAMS, diagramById, diagramTexts, partCount, walkOf } from './diagrams';
 import { DiagramData } from './diagrams/types';
-import { Lesson, loadLesson } from './lessons';
+import { D1_WALKS } from './diagrams/walks1';
+import { D2_WALKS } from './diagrams/walks2';
+import { Lesson, LessonText, loadLesson } from './lessons';
 import { Note, loadNote } from './notes';
 import { DOMAINS, SECTIONS } from './schema';
 
@@ -58,6 +60,46 @@ describe('diagrams', () => {
       }
       expect(typeof d.caption === 'object' && d.caption.en !== d.caption.ro).withContext(d.id).toBeTrue();
     }
+  });
+
+  /** A line for a step: in both languages, short enough to read during Play, with closed code marks. */
+  const checkLine = (text: LessonText | undefined, where: string) => {
+    if (typeof text !== 'object') return fail(`${where}: needs a text in both languages`);
+    expect(text.en).withContext(where).not.toBe(text.ro);
+    for (const t of [text.en, text.ro]) {
+      expect(t.length).withContext(`${where}: ${t}`).toBeGreaterThan(20);
+      expect(t.length).withContext(`${where}: ${t}`).toBeLessThan(150);
+      expect(t.split('`').length % 2).withContext(`${where}: ${t}`).toBe(1);
+    }
+  };
+
+  it('explains every diagram step by step, and lights up every part', () => {
+    expect(Object.keys({ ...D1_WALKS, ...D2_WALKS }).sort()).toEqual(DIAGRAMS.map((d) => d.id).sort());
+    for (const d of DIAGRAMS) {
+      const walk = walkOf(d.id);
+      expect(walk).withContext('a stable list, or the diagram would start again').toBe(walkOf(d.id));
+      expect(walk.length).withContext(d.id).toBeGreaterThan(1);
+      walk.forEach((s, i) => checkLine(s.text, `${d.id} ${i + 1}`));
+      const lit = new Set(walk.flatMap((s) => s.on));
+      for (const part of lit) expect(part >= 0 && part < partCount(d)).withContext(`${d.id}: part ${part}`).toBeTrue();
+      const main = d.kind === 'ring' ? d.steps.length : d.kind === 'matrix' ? d.rows.length : partCount(d);
+      for (let part = 0; part < main; part++) expect(lit.has(part)).withContext(`${d.id}: part ${part} never lights up`).toBeTrue();
+      if (d.kind === 'ring') {
+        const n = d.steps.length;
+        expect(lit.has(n + 1)).withContext(`${d.id}: exit`).toBe(!!d.exit);
+        expect(lit.has(n + 2)).withContext(`${d.id}: way back`).toBe(!!d.loop);
+      }
+    }
+  });
+
+  it('explains every step of the flows in the notes', () => {
+    const flows = notes.flatMap((n) => [n.flow, ...(n.topics ?? []).flatMap((t) => t.flows ?? [])].map((flow) => ({ id: n.id, flow })));
+    let steps = 0;
+    for (const { id, flow } of flows) {
+      flow?.steps.forEach((s, i) => checkLine(s.say, `${id}: ${JSON.stringify(flow.title)} ${i + 1}`));
+      steps += flow?.steps.length ?? 0;
+    }
+    expect(steps).toBeGreaterThan(130);
   });
 
   it('has complete tables, arrows and numbers', () => {

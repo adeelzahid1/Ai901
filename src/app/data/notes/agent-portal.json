@@ -9,12 +9,18 @@
   "flow": {
     "title": {"en":"Create a single agent","ro":"Akela agent banana"},
     "steps": [
-      { "title": {"en":"Deploy a model","ro":"Model deploy"} },
-      { "title": {"en":"Create the agent","ro":"Agent banayein"}, "text": {"en":"Name, model","ro":"Naam, model"} },
-      { "title": "Instructions", "text": {"en":"Role, scope, limits","ro":"Role, daira, hadein"} },
-      { "title": "Tools", "text": "File search, code …" },
-      { "title": "Test", "text": "Playground, traces" },
-      { "title": {"en":"Save a version","ro":"Version save"} }
+      { "title": {"en":"Deploy a model","ro":"Model deploy"},
+        "say": {"en":"The agent uses a deployment of your project, so this comes first.","ro":"Agent aap ke project ka deployment istemal karta hai, is liye ye pehle aata hai."} },
+      { "title": {"en":"Create the agent","ro":"Agent banayein"}, "text": {"en":"Name, model","ro":"Naam, model"},
+        "say": {"en":"A prompt agent needs no code. Your app finds it later by this name.","ro":"Prompt agent ko code nahi chahiye. App baad mein isay isi naam se dhoondti hai."} },
+      { "title": "Instructions", "text": {"en":"Role, scope, limits","ro":"Role, daira, hadein"},
+        "say": {"en":"Short sentences beat long paragraphs. Say also what to do when the agent is unsure.","ro":"Chhote jumlay lambe paragraphs se behtar hain. Ye bhi likhein ke yaqeen na ho to agent kya kare."} },
+      { "title": "Tools", "text": "File search, code …",
+        "say": {"en":"Does it pick the wrong tool? Improve the description of the tool before you add more rules.","ro":"Agent ghalat tool chunta hai? Mazeed usool likhne se pehle tool ki tafseel behtar karein."} },
+      { "title": "Test", "text": "Playground, traces",
+        "say": {"en":"The answer alone does not show the reason. A trace shows which tool was called, and with which values.","ro":"Sirf jawab se wajah pata nahi chalti. Trace dikhata hai ke kaunsa tool, kin values ke saath call hua."} },
+      { "title": {"en":"Save a version","ro":"Version save"},
+        "say": {"en":"If a change makes the agent worse, you can go back to an older version.","ro":"Agar tabdeeli se agent kharab ho jaye to purane version par wapas ja sakte hain."} }
     ]
   },
   "diagrams": ["agent-anatomy"],
@@ -29,10 +35,14 @@
       ],
       "flows": [
         { "title": {"en":"A tool call over MCP","ro":"MCP par tool call"}, "steps": [
-          { "title": "User", "text": {"en":"asks a question","ro":"sawal poochta hai"} },
-          { "title": "Agent (client)", "text": {"en":"chooses a tool","ro":"tool chunta hai"} },
-          { "title": "MCP server", "text": {"en":"runs it and returns data","ro":"chala kar data deta hai"} },
-          { "title": "Agent", "text": {"en":"answers with the result","ro":"nateeje se jawab deta hai"} }
+          { "title": "User", "text": {"en":"asks a question","ro":"sawal poochta hai"},
+            "say": {"en":"The user sees only the chat and knows nothing about servers and tools.","ro":"User ko sirf chat nazar aati hai, servers aur tools ka pata nahi."} },
+          { "title": "Agent (client)", "text": {"en":"chooses a tool","ro":"tool chunta hai"},
+            "say": {"en":"The server has told the agent which tools it offers. The agent chooses by their descriptions.","ro":"Server ne agent ko bataya hai ke us ke paas kaunse tools hain. Agent tafseel dekh kar chunta hai."} },
+          { "title": "MCP server", "text": {"en":"runs it and returns data","ro":"chala kar data deta hai"},
+            "say": {"en":"The work happens here and not in the model. For risky actions ask for approval first.","ro":"Kaam yahan hota hai, model mein nahi. Khatarnak kaam se pehle manzoori lein."} },
+          { "title": "Agent", "text": {"en":"answers with the result","ro":"nateeje se jawab deta hai"},
+            "say": {"en":"Another service works in the same way: connect its server once, without special code.","ro":"Doosri service bhi isi tarah chalti hai: server ek dafa jorein, khaas code ke baghair."} }
         ] }
       ]
     },
@@ -44,11 +54,16 @@
       ],
       "flows": [
         { "title": "Setup", "steps": [
-          { "title": "Azure AI Search", "text": "role: Search Index Data Reader" },
-          { "title": "Knowledge base", "text": {"en":"with its sources","ro":"apne sources ke saath"} },
-          { "title": "Agent", "text": {"en":"knowledge base as MCP tool","ro":"knowledge base MCP tool ke taur par"} },
-          { "title": "Instructions", "text": {"en":"when, how, what if nothing","ro":"kab, kaise, kuch na ho to kya"} },
-          { "title": "Test", "text": {"en":"retrieval and answer apart","ro":"retrieval aur jawab alag"} }
+          { "title": "Azure AI Search", "text": "role: Search Index Data Reader",
+            "say": {"en":"Foundry IQ stands on top of Azure AI Search. Without the role the agent may not read the knowledge.","ro":"Foundry IQ, Azure AI Search ke oopar bana hai. Role ke baghair agent knowledge nahi parh sakta."} },
+          { "title": "Knowledge base", "text": {"en":"with its sources","ro":"apne sources ke saath"},
+            "say": {"en":"One per business domain. Sources are for example Blob Storage, SharePoint, OneLake or the web.","ro":"Har business domain ki ek. Sources misaal Blob Storage, SharePoint, OneLake ya web hain."} },
+          { "title": "Agent", "text": {"en":"knowledge base as MCP tool","ro":"knowledge base MCP tool ke taur par"},
+            "say": {"en":"Several agents can share one knowledge base, so you prepare the data only once.","ro":"Kai agents ek knowledge base share kar sakte hain, is liye data sirf ek dafa tayyar hota hai."} },
+          { "title": "Instructions", "text": {"en":"when, how, what if nothing","ro":"kab, kaise, kuch na ho to kya"},
+            "say": {"en":"Connecting is not enough. Without these rules the agent may answer from its training.","ro":"Sirf jorna kaafi nahi. In usoolon ke baghair agent apni training se jawab de sakta hai."} },
+          { "title": "Test", "text": {"en":"retrieval and answer apart","ro":"retrieval aur jawab alag"},
+            "say": {"en":"Two different mistakes: if the right passage was not found, better instructions do not help.","ro":"Do alag ghaltiyan: agar sahi hissa mila hi nahi to behtar instructions se faida nahi."} }
         ] }
       ],
       "terms": [

@@ -31,14 +31,14 @@ export type VisionView = (typeof VISION_VIEWS)[number];
       </g>
       @switch (view()) {
         @case ('boxes') {
-          <rect class="mark" x="18" y="62" width="86" height="48" />
-          <rect class="mark" x="107" y="46" width="30" height="68" />
+          <rect class="mark" pathLength="1" x="18" y="62" width="86" height="48" />
+          <rect class="mark" pathLength="1" x="107" y="46" width="30" height="68" />
         }
         @case ('text') {
-          <rect class="mark" x="133" y="11" width="66" height="38" />
+          <rect class="mark" pathLength="1" x="133" y="11" width="66" height="38" />
         }
         @case ('label') {
-          <rect class="mark" x="3" y="3" width="194" height="124" />
+          <rect class="mark" pathLength="1" x="3" y="3" width="194" height="124" />
         }
       }
     </svg>
@@ -46,6 +46,7 @@ export type VisionView = (typeof VISION_VIEWS)[number];
   styles: `
     :host {
       display: block;
+      border-radius: 8px;
     }
     svg {
       display: block;
@@ -94,6 +95,20 @@ export type VisionView = (typeof VISION_VIEWS)[number];
       fill: none;
       stroke: #facc15;
       stroke-width: 4;
+    }
+    /* The frame is drawn when its step starts. */
+    :host-context(.is-on) .mark {
+      animation: draw 1.2s ease-in-out;
+    }
+    @keyframes draw {
+      from {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+      }
     }
     :host(.text) :is(.sky, .house, .window, .road, .car, .person) {
       opacity: 0.35;
