@@ -13,6 +13,7 @@
     { "term": "Recognition pipeline", "text": {"en":"Capture, MFCC features, acoustic model (phonemes), language model (words), decoding, post-processing.","ro":"Capture, MFCC features, acoustic model (phonemes), language model (alfaaz), decoding, post-processing."} },
     { "term": "Synthesis pipeline", "text": {"en":"Text normalization, phonemes, prosody, vocoder.","ro":"Text normalization (poore alfaaz), phonemes, prosody, vocoder."} }
   ],
+  "diagrams": ["speech-map", "transcription-picker"],
   "example": {
     "title": {"en":"Example: SSML for a slow, clear announcement","ro":"Misaal: aahista aur saaf elaan ke liye SSML"},
     "text": {"en":"prosody makes the speech slower, break adds a pause, and say-as reads the number as digits.","ro":"prosody awaaz aahista karta hai, break waqfa deta hai, aur say-as number ko ek ek hindsa parhta hai."},

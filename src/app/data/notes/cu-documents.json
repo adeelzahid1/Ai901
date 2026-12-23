@@ -16,6 +16,7 @@
       { "title": {"en":"Build and use","ro":"Build aur istemal"}, "text": {"en":"REST or SDK","ro":"REST ya SDK"} }
     ]
   },
+  "diagrams": ["cu-methods", "confidence-gate"],
   "deep": [
     {"en":"Improve an analyzer in a fixed order. First read the Markdown output: was the text recognized at all? Then sharpen the description of the weak field. Then add labeled examples in Content Understanding Studio. Only then consider another model. Always keep some documents that you never use for improving, so that the test stays honest.","ro":"Analyzer ko mukarrar tarteeb se behtar karein. Pehle Markdown output parhein: text pehchana bhi gaya? Phir kamzor field ki description wazeh karein. Phir Content Understanding Studio mein label wali misalein dein. Us ke baad hi doosra model sochein. Kuch documents behtari mein kabhi istemal na karein, taake test sachcha rahe."},
     {"en":"The result also contains the whole document as Markdown with tables and headings, which you can index for search while the fields go into your system.","ro":"Nateeje mein poora document Markdown mein, tables aur headings ke saath, bhi hota hai. Usay talash ke liye index karein jab ke fields aap ke system mein jayein."}

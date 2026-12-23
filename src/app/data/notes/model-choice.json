@@ -15,6 +15,7 @@
       { "title": "Deploy", "text": {"en":"And keep measuring","ro":"Aur naapte rahein"} }
     ]
   },
+  "diagrams": ["model-map"],
   "deep": [
     {"en":"Benchmarks in the catalog compare models by quality, safety, cost and throughput. They use public test sets, so they show a direction and not your result. A small evaluation with 50 to 100 of your own cases tells more. Also check practical limits: is the model offered in your region and deployment type, does it accept your language, how large is the context window, which license applies?","ro":"Catalog ke benchmarks models ko quality, safety, kharcha aur throughput par muqabla karte hain. Woh aam test sets istemal karte hain, is liye simt batate hain, aap ka nateeja nahi. Apne 50 se 100 cases ki chhoti evaluation zyada batati hai. Amli hadein bhi dekhein: model aap ke region aur deployment type mein hai, aap ki zabaan leta hai, context window kitni hai, license kaunsa hai?"},
     {"en":"Often the best answer is not one model. A small model can sort the requests and pass only the difficult ones to a large model. This keeps quality and lowers cost.","ro":"Aksar behtareen jawab ek model nahi. Chhota model requests baant kar sirf mushkil wali bare model ko de sakta hai. Is se quality rehti hai aur kharcha kam hota hai."}

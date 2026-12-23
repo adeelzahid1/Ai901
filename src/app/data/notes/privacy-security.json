@@ -15,6 +15,7 @@
       { "title": "Delete", "text": {"en":"After the retention time","ro":"Muddat ke baad"} }
     ]
   },
+  "diagrams": ["error-gates"],
   "deep": [
     {"en":"Privacy laws usually ask for transparency about which data is collected and for control by the person: see it, correct it, delete it. For AI this includes training data, prompts, retrieved documents, logs and evaluation data. A technique called differential privacy adds a little noise so that statistics stay useful while single people cannot be recognized.","ro":"Privacy ke qawaneen aam tor par kehte hain ke jama kiye gaye data ka bataya jaye aur insan ka control ho: dekhna, theek karna, delete karna. AI mein is mein training data, prompts, nikale gaye documents, logs aur evaluation data shamil hain. Differential privacy thora shor milati hai taake statistics kaam aayein lekin koi akela shakhs pehchana na jaye."},
     {"en":"Keys are the most common leak. A key in source code gives everyone with the code full access. Entra ID tokens expire, can be limited by roles and show in the audit log who did what. That is why the exam prefers managed identities and roles.","ro":"Keys sab se aam leak hain. Source code ki key har code wale ko poori rasai de deti hai. Entra ID tokens khatam ho jate hain, roles se mehdood hote hain aur audit log mein batate hain kis ne kya kiya. Isi liye exam managed identity aur roles ko tarjeeh deta hai."}

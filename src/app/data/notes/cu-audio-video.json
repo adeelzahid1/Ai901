@@ -15,6 +15,7 @@
       { "title": {"en":"Use","ro":"Istemal"}, "text": {"en":"Search, report, CRM","ro":"Talash, report, CRM"} }
     ]
   },
+  "diagrams": ["cu-map"],
   "deep": [
     {"en":"Quality starts before the analysis. Record agent and customer on separate channels when you can, avoid music, and keep the original file instead of a compressed copy. Files have limits in size and length, which are higher when a single language is set. Long files take longer, so the app must poll and not wait in one request.","ro":"Quality analysis se pehle shuru hoti hai. Ho sake to agent aur customer alag channels par record karein, music se bachein, aur compressed copy ke bajaye asal file rakhein. Files ki size aur lambai ki had hai, jo ek zabaan tay karne par zyada hoti hai. Lambi files waqt leti hain, is liye app poll kare, ek request mein intezar na kare."},
     {"en":"For a call center the result is a small record per call: reason, mood, promise, next step and the quote that proves it. Supervisors filter these records instead of listening to every call, and they listen only to the interesting minutes. Prebuilt analyzers for call centers and for video search are a fast start before you define your own fields.","ro":"Call center ke liye nateeja har call ka chhota record hai: wajah, mood, wada, agla qadam aur woh jumla jo saboot hai. Supervisors har call sunne ke bajaye in records ko filter karte hain aur sirf aham minute sunte hain. Apni fields banane se pehle call center aur video search ke prebuilt analyzers jaldi shuruat dete hain."}

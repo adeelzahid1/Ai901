@@ -14,6 +14,7 @@
     { "term": {"en":"Encoder and decoder","ro":"Encoder aur decoder"}, "text": {"en":"The encoder creates embeddings with context; the decoder predicts the next token. Positional encoding keeps the order.","ro":"Encoder context wale embeddings banata hai; decoder agla token batata hai. Positional encoding tarteeb rakhti hai."} },
     { "term": {"en":"Keyword, vector and hybrid search","ro":"Keyword, vector aur hybrid search"}, "text": {"en":"Exact words, meaning, or both in one query.","ro":"Exact alfaaz, matlab, ya ek query mein dono."} }
   ],
+  "diagrams": ["generate-loop", "rag-architecture", "technique-picker"],
   "example": {
     "title": {"en":"Example: one answer, step by step","ro":"Misaal: ek jawab, qadam ba qadam"},
     "text": {"en":"\"What is our return policy?\" is split into tokens. A search with embeddings finds two passages of the policy. They are added to the prompt. The model writes the answer token by token, and each new token depends on all tokens before it.","ro":"\"What is our return policy?\" tokens mein bantta hai. Embeddings se talash policy ke do hisse dhoondti hai. Woh prompt mein shamil hote hain. Model jawab token ba token likhta hai, aur har naya token pichle tamam tokens par munhasir hota hai."}

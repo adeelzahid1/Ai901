@@ -7,12 +7,13 @@ import { QuizReport } from '../../core/report';
 import { Lesson, loadLesson } from '../../data/lessons';
 import { QuestionBank } from '../../data/question-bank';
 import { SECTIONS, StudySection } from '../../data/schema';
+import { Diagram } from '../../shared/diagram/diagram';
 import { QuizRunner } from '../../shared/quiz-runner/quiz-runner';
 
-/** The lesson of one study section: concepts, example, table, key points and five check questions. */
+/** The lesson of one study section: concepts, diagrams, example, table, key points and five check questions. */
 @Component({
   selector: 'app-lesson-view',
-  imports: [RouterLink, QuizRunner],
+  imports: [RouterLink, Diagram, QuizRunner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './lesson-view.html',
   styleUrl: './lesson-view.css',

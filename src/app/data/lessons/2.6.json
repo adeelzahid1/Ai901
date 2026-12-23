@@ -12,6 +12,7 @@
     { "term": "Video generation", "text": {"en":"Sora 2 creates videos from text, image or video as an asynchronous job: POST, poll the status, download.","ro":"Sora 2 text, image ya video se asynchronous job ke taur par video banata hai: POST, status poochna, download."} },
     { "term": {"en":"Vision app with a model","ro":"Model ke saath vision app"}, "text": {"en":"Responses API: one user message with input_text and input_image, the answer is output_text.","ro":"Responses API: ek user message mein input_text aur input_image, jawab output_text hai."} }
   ],
+  "diagrams": ["image-message"],
   "example": {
     "title": {"en":"Example: ask about a local photo","ro":"Misaal: local tasveer ke baare mein sawal"},
     "text": {"en":"The bytes are encoded as base64 and sent as a data URL next to the question.","ro":"Bytes base64 mein encode ho kar sawal ke saath data URL ki soorat mein jati hain."},

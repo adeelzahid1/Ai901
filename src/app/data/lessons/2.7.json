@@ -12,6 +12,7 @@
     { "term": "Asynchronous REST", "text": {"en":"POST :analyze returns 202 and Operation-Location; GET that URL until Succeeded.","ro":"POST :analyze 202 aur Operation-Location deta hai; Succeeded tak us URL par GET."} },
     { "term": "Python SDK", "text": {"en":"ContentUnderstandingClient, begin_analyze, result(), contents with markdown and fields.","ro":"ContentUnderstandingClient, begin_analyze, result(), contents mein markdown aur fields."} }
   ],
+  "diagrams": ["cu-map", "cu-methods", "cu-lanes"],
   "example": {
     "title": {"en":"Example: the two calls","ro":"Misaal: do calls"},
     "text": {"en":"The first call starts the analysis. The second one is repeated until the status is Succeeded.","ro":"Pehli call analysis shuru karti hai. Doosri Succeeded tak dohrayi jati hai."},

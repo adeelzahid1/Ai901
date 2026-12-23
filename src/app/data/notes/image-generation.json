@@ -16,6 +16,7 @@
       { "title": "Save", "text": {"en":"PNG or JPEG","ro":"PNG ya JPEG"} }
     ]
   },
+  "diagrams": ["diffusion"],
   "deep": [
     {"en":"Think like a photographer when you write the prompt: subject, action, place, style, light, camera angle, colors, mood. \"A red bicycle leaning on a blue wall, morning light, wide angle, flat illustration\" gives more control than \"nice bicycle\". Change one part at a time and keep the best version of the prompt.","ro":"Prompt photographer ki tarah likhein: mauzu, kaam, jagah, andaz, roshni, camera ka zaviya, rang, mood. \"A red bicycle leaning on a blue wall, morning light, wide angle, flat illustration\" \"nice bicycle\" se zyada control deta hai. Ek waqt mein ek hissa badlein aur prompt ki behtareen shakal rakhein."},
     {"en":"Responsible use belongs to the task: no deceptive pictures of real people, no protected characters or logos of others, a label for viewers, and a person who approves pictures before they are published.","ro":"Zimmedar istemal kaam ka hissa hai: asal logon ki dhokay wali tasveer nahi, doosron ke mehfooz kirdar ya logo nahi, dekhne walon ke liye nishan, aur shaya karne se pehle insan ki manzoori."}

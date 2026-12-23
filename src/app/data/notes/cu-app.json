@@ -6,16 +6,7 @@
     {"en":"The result has contents. Each content has markdown (good for search and RAG) and fields. A field value is stored by type: valueString, valueNumber, valueDate, valueArray. Confidence and source come with it when they are enabled.","ro":"Nateeje mein contents hote hain. Har content mein markdown (talash aur RAG ke liye) aur fields. Field ki value type ke mutabiq hoti hai: valueString, valueNumber, valueDate, valueArray. Confidence aur source on hon to saath aate hain."},
     {"en":"The stable API version is 2025-11-01. Newer preview versions exist for trying out features.","ro":"Stable API version 2025-11-01 hai. Naye features azmane ke liye preview versions hain."}
   ],
-  "flow": {
-    "title": "REST calls",
-    "steps": [
-      { "title": "POST :analyze", "text": "Input URL" },
-      { "title": "202 Accepted", "text": "Operation-Location" },
-      { "title": {"en":"GET, wait, repeat","ro":"GET, intezar, dohrana"}, "text": "Running" },
-      { "title": "Succeeded", "text": "contents" },
-      { "title": {"en":"Check confidence","ro":"Confidence dekhein"}, "text": {"en":"Store or review","ro":"Save ya review"} }
-    ]
-  },
+  "diagrams": ["cu-lanes"],
   "deep": [
     {"en":"Before the first call the resource needs model deployments that Content Understanding may use, for example a chat model and an embedding model, set as defaults. Without them an analyzer with fields fails although the key is right. A complete app then does more than one call: it stores the request ID, polls with a limit, saves the JSON, compares confidence with the threshold and creates a task for a person when needed.","ro":"Pehli call se pehle resource ko aisi model deployments chahiye jo Content Understanding istemal kar sake, jaise chat model aur embedding model, default ke tor par. In ke baghair fields wala analyzer sahi key ke bawajood fail hota hai. Mukammal app ek call se zyada karti hai: request ID save, had ke saath poll, JSON save, confidence ka muqabla, aur zaroorat par insan ke liye kaam."},
     {"en":"Plan for the unhappy path. The file cannot be downloaded, the status is Failed, the result has warnings from a guardrail, or a required field is missing. Each of these needs a clear message, and the original file must stay available for a second try. Many teams also save the raw JSON, so they can explain later where a value came from.","ro":"Nakaami ka raasta bhi sochein. File download nahi hoti, status Failed hai, guardrail ki warnings hain, ya zaroori field nahi. Har ek ke liye wazeh paigham chahiye, aur asal file dobara koshish ke liye maujood rahe. Bohat si teams raw JSON bhi save karti hain taake baad mein bata sakein value kahan se aayi."}

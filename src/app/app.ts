@@ -42,7 +42,6 @@ interface NavItem {
       display: flex;
       align-items: center;
       gap: 8px 24px;
-      flex-wrap: wrap;
       padding: 10px var(--pad-x);
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -61,21 +60,24 @@ interface NavItem {
       order: 3;
       margin-left: auto;
     }
-    @media (max-width: 860px) {
-      /* Brand and language share the first line; the tabs get their own. */
+    nav {
+      display: flex;
+      gap: 4px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    /* Brand and language share the first line; the tabs get their own. styles.css has the height. */
+    @media (max-width: 1280px) {
+      .topbar {
+        flex-wrap: wrap;
+      }
       app-language-toggle {
         order: 0;
       }
       nav {
         flex-basis: 100%;
       }
-    }
-    nav {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      max-width: 100%;
-      scrollbar-width: none;
     }
     nav a {
       padding: 6px 12px;

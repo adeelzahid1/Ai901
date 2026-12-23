@@ -19,11 +19,12 @@ Domains, official sub-skills, study sections and per-section question targets li
 
 - **Dashboard**: bank size, answered, accuracy, open mistakes, last exam score, domain coverage, recent tests.
 - **Study** (`/study?s=1.1`): sidebar with every section and an understood/total badge (a section picker below 860px), search, level and filters (not understood, bookmarked, due for review, mistakes), study list with Show answer, bookmarks and "I understand this", 20 at a time, and flashcards with spaced repetition (Again 10 min, Hard max(1, ivl x 1.2) days, Good 1 -> 3 -> ivl x 2.5 days). Cards can be passed without a rating (Previous / Next) and shown full screen. Saved in `ai901-study-v1`.
-- **Lessons** (Study, mode "Lesson", `/study?s=2.3&m=lesson`): one lesson per section with concepts, an example, a "which one when" table, key points, exam traps and five check questions (`src/app/data/lessons/`, both languages). Read lessons and results are saved in `ai901-lessons`.
-- **Notes** (`/notes?n=genai-how`): a detailed note for each of the 29 official skills (explanation, diagram, example, differences, common mistakes, how the exam asks it) three questions per note, a glossary with a filter and a search over all notes (`src/app/data/notes/`, `src/app/data/glossary.json`, both languages). Read notes are saved in `ai901-notes`.
+- **Lessons** (Study, mode "Lesson", `/study?s=2.3&m=lesson`): one lesson per section with concepts, diagrams, an example, a "which one when" table, key points, exam traps and five check questions (`src/app/data/lessons/`, both languages). Read lessons and results are saved in `ai901-lessons`.
+- **Notes** (`/notes?n=genai-how`): a detailed note for each of the 29 official skills (explanation, diagrams, example, differences, common mistakes, how the exam asks it), three questions per note, a glossary with a filter and a search over all notes and their diagrams (`src/app/data/notes/`, `src/app/data/glossary.json`, both languages). Read notes are saved in `ai901-notes`.
+- **Diagrams** (`/diagrams?s=1.2`, linked from Notes, lessons and Dashboard): every diagram of the lessons and notes on one page, by section. Loops, decision ladders, message lanes, tables, token bars, a map of embeddings and drawn pictures (vision tasks, diffusion, invoice), in both languages, light and dark, down to phone width. See [Diagrams](#diagrams).
 - **Cheat sheet** (`/cheat-sheet`, a tab of the top bar): blueprint, numbers, core concepts and the "which one when" tables of all lessons, reference tables, commands, exam traps, exam-day tips and an optional glossary on one page. It can show English, Roman Urdu or both, filter by domain, section and keyword, use presets (core, quick cram, full) and print on A4 (`src/app/data/cheat-sheet.json`).
 - **My notes** (`/my-notes`): own notes at questions (shown with the answer), sections and skill notes, saved in `ai901-own-notes`, with search, edit and delete. The same page saves everything in a backup file and loads it again (merge or replace, checked before use, can be undone once).
-- **Notes at answers**: every shown answer (Study, flashcards, practice, checks, results) opens the short note of its skill in place, and Weak areas link each section to its lesson and each sub-skill to its note.
+- **Notes at answers**: every shown answer (Study, flashcards, practice, checks, results) opens the short note of its skill with its main diagram in place, and Weak areas link each section to its lesson and each sub-skill to its note.
 - **Exam day** (`/exam-day`, linked from Exam and Dashboard): key facts, a checklist, timing and question tips, what happens after the exam and the official links (`src/app/data/exam-day.json`, both languages). Ticks are saved in `ai901-exam-day`.
 - **Labs** (`/labs`): ten hands-on labs in the Foundry portal and with the Python SDKs, with cost notes, checks and clean-up (`src/app/data/labs.json`, both languages). Finished steps are saved in `ai901-labs`.
 - **Practice**: filter by domain, section, level, type, new questions or mistakes; instant feedback.
@@ -89,6 +90,16 @@ The bank was last checked against Microsoft Learn in November 2026: deployment t
 guardrails (content filters), Foundry role names (Foundry User, formerly Azure AI User), agent
 tools, Responses API, audio and image-generation APIs, Speech and Language features, Image
 Analysis retirement notes, Content Understanding REST flow and reasoning-model parameters.
+
+## Diagrams
+
+- The content is data: `src/app/data/diagrams/d1.ts` and `d2.ts`, one object per diagram with a `kind` (`types.ts` lists the
+  13 kinds and their fields), the skill whose note explains it, and a title and caption in both languages.
+- `src/app/shared/diagram/` draws them with HTML and CSS (SVG only for lines and pictures), so the text stays selectable,
+  readable for screen readers and searchable. `<app-diagram id="generate-loop" />` shows one.
+- Notes, note topics and lessons name their diagrams in a `diagrams` list. The first one of a note is its main diagram.
+  The unit tests check that every id exists, every diagram is used and every skill and section has one.
+- Simple step flows can stay in the note itself (`flow`, `flows`).
 
 ## Development
 

@@ -17,6 +17,7 @@
       { "title": {"en":"Save a version","ro":"Version save"} }
     ]
   },
+  "diagrams": ["agent-anatomy"],
   "deep": [
     {"en":"Instructions work best with a clear order: who you are, what you do, what you never do, when to use which tool, how to answer, what to do when you are unsure. Short sentences beat long paragraphs. If the agent picks the wrong tool, improve the description of the tool before you add more rules.","ro":"Instructions wazeh tarteeb mein behtar chalti hain: aap kaun hain, kya karte hain, kya kabhi nahi, kaunsa tool kab, jawab kaise, shak ho to kya. Chhote jumlay lambe paragraphs se behtar hain. Agent ghalat tool chune to usool barhane se pehle tool ki description behtar karein."}
   ],

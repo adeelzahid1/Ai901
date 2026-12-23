@@ -1,0 +1,45 @@
+@let t = language.ui().diagrams;
+<div class="head">
+  <div>
+    <h1>{{ t.heading }}</h1>
+    <p class="lead">{{ t.lead(count()) }}</p>
+  </div>
+  <label class="field no-print">
+    <span>{{ t.section }}</span>
+    <select #pick (change)="open(pick.value)">
+      <option value="all" [selected]="section() === 'all'">{{ t.all }}</option>
+      @for (d of nav; track d.id) {
+        <optgroup [label]="d.id + ' · ' + language.domainShort(d)">
+          @for (s of d.sections; track s.id) {
+            <option [value]="s.id" [selected]="s.id === section()">{{ s.id }} {{ language.section(s) }}</option>
+          }
+        </optgroup>
+      }
+    </select>
+  </label>
+</div>
+
+@for (group of groups(); track group.id) {
+  <section class="group">
+    <h2>
+      <a routerLink="/study" [queryParams]="{ s: group.id, m: 'lesson' }">{{ group.id }} {{ language.section(group) }}</a>
+    </h2>
+    <div class="grid">
+      @for (d of group.diagrams; track d.id) {
+        <article>
+          <app-diagram [id]="d.id" />
+          <a class="no-print" routerLink="/notes" [queryParams]="{ n: d.note }">{{ t.note(language.pick(titles[d.note])) }}</a>
+        </article>
+      }
+      @for (f of group.flows; track $index) {
+        <article>
+          <app-flow-diagram [title]="f.title" [steps]="f.steps" />
+          <a class="no-print" routerLink="/notes" [queryParams]="{ n: f.note }">{{ t.note(language.pick(titles[f.note])) }}</a>
+        </article>
+      }
+    </div>
+  </section>
+}
+@if (!flows()) {
+  <p class="muted" role="status">{{ t.loading }}</p>
+}

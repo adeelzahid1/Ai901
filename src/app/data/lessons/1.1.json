@@ -9,6 +9,7 @@
     { "term": {"en":"Transparency","ro":"Transparency (shaffafiat)"}, "text": {"en":"People know that they deal with AI, how it reaches its results and where its limits are.","ro":"Log jante hain ke woh AI se kaam le rahe hain, nateeje kaise bante hain aur us ki hadein kya hain."} },
     { "term": {"en":"Accountability","ro":"Accountability (jawabdehi)"}, "text": {"en":"People answer for the system: there are owners, rules, reviews and a way to correct mistakes.","ro":"System ke jawabdeh insan hain: zimmedar log, usool, reviews aur ghalti theek karne ka raasta hota hai."} }
   ],
+  "diagrams": ["principles"],
   "example": {
     "title": {"en":"Example: one loan app, six questions","ro":"Misaal: ek loan app, chhe sawal"},
     "text": {"en":"A bank scores loan requests with AI. Do women and men with equal income get equal results (fairness)? What happens with an income of zero (reliability)? Who may read the applications (privacy)? Can a blind customer use the form (inclusiveness)? Is the customer told why the request was rejected (transparency)? Who decides when a customer complains (accountability)?","ro":"Ek bank AI se loan requests ko score deta hai. Barabar income wali khawateen aur mardon ko barabar nateeja milta hai (fairness)? Income zero ho to kya hota hai (reliability)? Applications kaun parh sakta hai (privacy)? Kya nabeena customer form istemal kar sakta hai (inclusiveness)? Kya customer ko inkaar ki wajah batayi jati hai (transparency)? Shikayat par faisla kaun karta hai (accountability)?"}

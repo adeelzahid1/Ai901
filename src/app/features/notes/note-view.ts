@@ -3,14 +3,15 @@ import { RouterLink } from '@angular/router';
 import { Language } from '../../core/language';
 import { NoteProgress } from '../../core/note-progress';
 import { Note, loadNote } from '../../data/notes';
+import { Diagram } from '../../shared/diagram/diagram';
+import { FlowDiagram } from '../../shared/diagram/flow-diagram';
 import { OwnNote } from '../../shared/own-note/own-note';
-import { FlowDiagram } from './flow-diagram';
 import { SkillCheck } from './skill-check';
 
 /** The detailed note of one official skill. */
 @Component({
   selector: 'app-note-view',
-  imports: [RouterLink, FlowDiagram, OwnNote, SkillCheck],
+  imports: [RouterLink, Diagram, FlowDiagram, OwnNote, SkillCheck],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './note-view.html',
   styleUrl: './note-view.css',

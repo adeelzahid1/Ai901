@@ -1,3 +1,4 @@
+import { diagramById, diagramTexts } from '../data/diagrams';
 import { LessonText } from '../data/lessons';
 import { GlossaryEntry, Note } from '../data/notes';
 
@@ -58,6 +59,9 @@ export function snippetOf(text: string, words: string[]): string {
   return (start > 0 ? '… ' : '') + text.slice(start, end) + (end < text.length ? ' …' : '');
 }
 
+/** Texts of the diagrams that a note shows. */
+const drawn = (ids: string[] = []) => ids.flatMap((id) => diagramById(id) ?? []).flatMap(diagramTexts);
+
 /** Notes that contain every word, best match first. */
 export function searchNotes(notes: Note[], titles: Record<string, LessonText>, query: string, pick: (t: LessonText) => string): NoteHit[] {
   const words = searchWords(query);
@@ -80,7 +84,9 @@ export function searchNotes(notes: Note[], titles: Record<string, LessonText>, q
           ...topic.text,
           ...(topic.terms ?? []).flatMap((c) => [c.term, c.text]),
           ...(topic.flows ?? []).flatMap((f) => [f.title, ...f.steps.flatMap((s) => (s.text ? [s.title, s.text] : [s.title]))]),
+          ...drawn(topic.diagrams),
         ]),
+        ...drawn(note.diagrams),
       ].map(pick);
       const code = [note.example.code, ...(note.topics ?? []).map((topic) => topic.code)].filter(Boolean).join('\n');
       if (hits([title, ...texts, code].join(' '), words) < words.length) return [];

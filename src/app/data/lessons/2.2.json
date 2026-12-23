@@ -11,6 +11,7 @@
     { "term": "Roles", "text": {"en":"Foundry User (formerly Azure AI User) is enough to build and call; managing resources needs more.","ro":"Banane aur call karne ke liye Foundry User (pehle Azure AI User) kaafi hai; resources sambhalne ko zyada chahiye."} },
     { "term": {"en":"Azure levels","ro":"Azure ke levels"}, "text": {"en":"Tenant, subscription, resource group, Foundry resource, project: each one is inside the one before it.","ro":"Tenant, subscription, resource group, Foundry resource, project: har ek pichhle ke andar hai."} }
   ],
+  "diagrams": ["azure-levels", "guardrail-levels"],
   "example": {
     "title": {"en":"Example: deploy from the command line","ro":"Misaal: command line se deploy"},
     "text": {"en":"The portal and the CLI create the same deployment. Capacity 20 means 20,000 tokens per minute.","ro":"Portal aur CLI ek hi deployment banate hain. Capacity 20 ka matlab fi minute 20,000 tokens."},

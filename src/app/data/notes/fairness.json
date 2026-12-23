@@ -15,6 +15,7 @@
       { "title": {"en":"Monitor","ro":"Nigrani"}, "text": {"en":"After launch too","ro":"Launch ke baad bhi"} }
     ]
   },
+  "diagrams": ["fairness-average", "principles"],
   "deep": [
     {"en":"There are several ways to say \"fair\", and they can contradict each other. Equal approval rates mean that every group is approved equally often. Equal error rates mean that qualified people are wrongly rejected equally often in every group. The team must choose the measure that fits the decision and write down why. Harm also has kinds: an allocation harm takes away a chance, such as a job or a loan; a quality-of-service harm makes the product work worse for some people.","ro":"\"Insaaf\" ke kai matlab hain aur woh ek doosre se takra sakte hain. Barabar manzoori ka matlab har group barabar manzoor ho. Barabar ghalti ka matlab qabil log har group mein barabar ghalat reject hon. Team ko faislay ke mutabiq paimana chun kar wajah likhni chahiye. Nuqsan bhi do qisam ke hain: allocation harm mauqa cheenta hai, jaise naukri ya loan; quality-of-service harm mein product kuch logon ke liye kharab chalta hai."}
   ],

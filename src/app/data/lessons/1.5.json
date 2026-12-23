@@ -13,6 +13,7 @@
     { "term": "Statistical techniques", "text": {"en":"TF-IDF finds the special terms of a document, bag-of-words counts words for a classifier, TextRank ranks sentences in a graph.","ro":"TF-IDF document ki khaas terms dhoondta hai, bag-of-words classifier ke liye alfaaz ginta hai, TextRank graph mein jumlay rank karta hai."} },
     { "term": "Semantic models", "text": {"en":"Embeddings place words with similar meaning close together; cosine similarity measures it.","ro":"Embeddings milte matlab wale alfaaz qareeb rakhte hain; cosine similarity naapti hai."} }
   ],
+  "diagrams": ["text-techniques"],
   "example": {
     "title": {"en":"Example: one review","ro":"Misaal: ek review"},
     "text": {"en":"\"The staff in Lahore was great, but the room was cold.\" Language: English. Key phrases: staff, Lahore, room. Entity: Lahore (location). Sentiment: mixed. Opinions: staff → great, room → cold.","ro":"\"The staff in Lahore was great, but the room was cold.\" Zabaan: English. Key phrases: staff, Lahore, room. Entity: Lahore (location). Sentiment: mixed. Opinions: staff → great, room → cold."}

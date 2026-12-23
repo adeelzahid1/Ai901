@@ -9,7 +9,7 @@
 }
 .chip.strong {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .chip.id {
   margin-left: auto;

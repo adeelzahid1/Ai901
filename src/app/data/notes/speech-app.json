@@ -16,6 +16,7 @@
       { "title": {"en":"Use text","ro":"Text istemal"} }
     ]
   },
+  "diagrams": ["speech-events"],
   "deep": [
     {"en":"Events drive continuous recognition. recognizing fires many times with partial text, which is good for live captions. recognized fires with the final sentence. canceled and session_stopped tell you that it ended. A common bug is to end the program at once: start_continuous_recognition_async returns immediately, so the program must wait.","ro":"Continuous recognition events se chalti hai. recognizing bar bar adhoora text deta hai, jo live captions ke liye acha hai. recognized mukammal jumla deta hai. canceled aur session_stopped batate hain ke khatam hua. Aam ghalti: program foran khatam karna. start_continuous_recognition_async foran wapas aata hai, is liye program ko rukna hota hai."},
     {"en":"Use Microsoft Entra ID for production and keep keys in environment variables while learning. The region of the key must match the region in SpeechConfig. If nothing is heard, check the microphone permission and the AudioConfig before you change the code.","ro":"Production mein Microsoft Entra ID, aur seekhte waqt keys environment variables mein rakhein. Key ka region SpeechConfig ke region jaisa ho. Kuch sunai na de to code badalne se pehle microphone ki ijazat aur AudioConfig dekhein."},

@@ -16,6 +16,7 @@
       { "title": {"en":"Repeat, then delete","ro":"Dohrayein, phir delete"} }
     ]
   },
+  "diagrams": ["function-calling"],
   "deep": [
     {"en":"Errors look like those of any API: 401 and 403 for identity and role, 404 for a wrong agent name or project, 429 for limits. Add a timeout, because an agent with tools needs longer than a plain model call. Show progress, for example \"Searching the policies\", so people know that something happens.","ro":"Errors kisi bhi API jaise hain: shanakht aur role ke liye 401 aur 403, ghalat agent name ya project ke liye 404, hadon ke liye 429. Timeout lagayein, kyunke tools wala agent saadi model call se zyada waqt leta hai. Progress dikhayein, jaise \"Policies mein talash\", taake logon ko pata ho kuch ho raha hai."},
     {"en":"Keep business rules out of the client where you can. If a discount limit is only in the client, another client can ignore it. Put it into the function or the system that the agent calls.","ro":"Jahan ho sake karobari usool client se bahar rakhein. Discount ki had sirf client mein ho to doosra client usay nazar andaz kar dega. Usay us function ya system mein rakhein jise agent call karta hai."}

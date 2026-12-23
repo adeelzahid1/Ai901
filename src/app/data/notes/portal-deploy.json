@@ -17,6 +17,7 @@
       { "title": "Guardrails", "text": {"en":"Then use in the app","ro":"Phir app mein"} }
     ]
   },
+  "diagrams": ["guardrail-levels", "roles-matrix"],
   "deep": [
     {"en":"Evaluation needs a dataset with questions and, for some metrics, expected answers or context. Quality evaluators use a model as a judge, so they cost tokens and need a deployment. Safety evaluators check for harmful content and attacks. Run the same evaluation before and after a change; a single number without a comparison says little.","ro":"Evaluation ko sawalon ka dataset chahiye, aur kuch metrics ke liye mutawaqqe jawab ya context. Quality evaluators model ko judge banate hain, is liye tokens aur deployment chahiye. Safety evaluators nuqsan dah content aur hamle dekhte hain. Tabdeeli se pehle aur baad wahi evaluation chalayein; muqable ke baghair akela number kam batata hai."}
   ],
@@ -26,15 +27,7 @@
       "text": [
         {"en":"You should be familiar with Azure resources. Think of boxes inside boxes: the tenant is the organization, a subscription pays, a resource group keeps things together, the Foundry resource hosts models, and the project is where you work.","ro":"Aap ko Azure resources ka pata hona chahiye. Dabbon ke andar dabbay sochein: tenant idara hai, subscription paise deti hai, resource group cheezein saath rakhta hai, Foundry resource models host karta hai, aur project mein aap kaam karte hain."}
       ],
-      "flows": [
-        { "title": {"en":"From outside to inside","ro":"Bahar se andar"}, "steps": [
-          { "title": "Tenant", "text": {"en":"users and policies","ro":"users aur policies"} },
-          { "title": "Subscription", "text": "billing, quota" },
-          { "title": "Resource group", "text": {"en":"folder of resources","ro":"resources ka folder"} },
-          { "title": "Foundry resource", "text": "models, governance" },
-          { "title": "Foundry project", "text": "agents, files, evaluations" }
-        ] }
-      ],
+      "diagrams": ["azure-levels"],
       "terms": [
         { "term": "Scale out / scale up", "text": {"en":"Out: more copies of the app. Up: more CPU or memory for one copy.","ro":"Out: app ki zyada copies. Up: ek copy ko zyada CPU ya memory."} },
         { "term": "Key Vault", "text": {"en":"Keeps keys and other secrets; the app reads them with a managed identity.","ro":"Keys aur doosre secrets rakhta hai; app unhein managed identity se parhti hai."} },

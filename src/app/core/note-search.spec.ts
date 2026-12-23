@@ -37,6 +37,11 @@ describe('note search', () => {
     expect(ids('yaqeen', ro).length).toBeGreaterThan(0);
   });
 
+  it('finds words that only a diagram has', () => {
+    // The map of embeddings is in both notes.
+    expect(ids('lion truck').sort()).toEqual(['genai-how', 'text-techniques']);
+  });
+
   it('marks the words in the snippet', () => {
     const hit = searchNotes(notes, NOTE_TITLES, 'guardrails', en)[0];
     expect(hit.snippet.some((p) => p.hit && p.text.toLowerCase() === 'guardrails')).toBeTrue();

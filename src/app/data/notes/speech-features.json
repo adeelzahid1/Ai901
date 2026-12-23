@@ -15,6 +15,7 @@
       { "title": "Speaker" }
     ]
   },
+  "diagrams": ["speech-map", "transcription-picker"],
   "deep": [
     {"en":"Recognition quality depends on audio quality, language, accent and vocabulary. Measure it with the word error rate (WER): the share of words that are wrong, missing or added. Lower is better. If the rate is high because of rare words, a phrase list helps. If it is high because of noise or a special environment, train custom speech with matching recordings.","ro":"Recognition ki quality audio, zabaan, lehje aur alfaaz par hai. Isay word error rate (WER) se naapein: ghalat, gaib ya izafi alfaaz ka hissa. Kam behtar hai. Agar nayab alfaaz ki wajah se zyada hai to phrase list. Agar shor ya khaas mahaul ki wajah se hai to waisi recordings se custom speech train karein."},
     {"en":"Voice Live and speech-capable models combine recognition, a model and synthesis for conversations. Choose the separate Speech features when you need control over each step.","ro":"Voice Live aur awaaz wale models guftagu ke liye recognition, model aur synthesis milate hain. Har qadam par control chahiye to alag Speech features chunein."}

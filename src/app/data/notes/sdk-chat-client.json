@@ -16,6 +16,7 @@
       { "title": {"en":"Save the turn","ro":"Turn save"} }
     ]
   },
+  "diagrams": ["chat-lanes", "chat-history", "error-gates"],
   "deep": [
     {"en":"Exponential backoff means waiting 1, 2, 4, 8 seconds after each 429, with a maximum number of tries. Retrying at once makes the overload worse. A content filter block is different: retrying the same prompt never helps, so show a message and let the user rephrase. Log the request ID and status, but never the key.","ro":"Exponential backoff ka matlab har 429 ke baad 1, 2, 4, 8 second rukna, koshishon ki had ke saath. Foran dobara koshish overload barhati hai. Content filter ki rok alag hai: wahi prompt dohrane se kabhi faida nahi, is liye paigham dikhayein aur user ko alfaaz badalne dein. Request ID aur status log karein, key kabhi nahi."},
     {"en":"Test the client in three situations: a normal question, a very long conversation and a wrong deployment name. If all three end with a clear message, the client is ready for users.","ro":"Client ko teen halaat mein test karein: aam sawal, bohat lambi guftagu aur ghalat deployment name. Teenon wazeh paigham par khatam hon to client users ke liye tayyar hai."}

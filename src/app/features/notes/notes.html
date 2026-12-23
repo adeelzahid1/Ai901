@@ -10,6 +10,9 @@
         <a routerLink="/cheat-sheet">{{ t.cheatSheet }}</a>
       </li>
       <li>
+        <a routerLink="/diagrams">{{ language.ui().diagrams.heading }}</a>
+      </li>
+      <li>
         <a routerLink="/notes" [queryParams]="{ n: glossaryId }" (click)="clearSearch()" [class.active]="glossary()" [attr.aria-current]="glossary() ? 'page' : null">{{ t.glossary }}</a>
       </li>
     </ul>
@@ -38,6 +41,7 @@
     <div class="top-links no-print">
       <a class="btn" routerLink="/my-notes">{{ t.myNotes }}</a>
       <a class="btn" routerLink="/cheat-sheet">{{ t.cheatSheet }}</a>
+      <a class="btn" routerLink="/diagrams">{{ language.ui().diagrams.heading }}</a>
     </div>
     <label class="field mobile-select no-print">
       <span>{{ t.list }}</span>

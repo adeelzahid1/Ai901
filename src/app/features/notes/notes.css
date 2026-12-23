@@ -6,8 +6,8 @@
 }
 .sidebar {
   position: sticky;
-  top: 72px;
-  max-height: calc(100vh - 88px);
+  top: calc(var(--topbar) + 12px);
+  max-height: calc(100vh - var(--topbar) - 28px);
   overflow-y: auto;
   padding-right: 4px;
 }

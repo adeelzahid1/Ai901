@@ -11,6 +11,7 @@
     { "term": "Structured outputs", "text": {"en":"A JSON schema forces the keys and types of the reply.","ro":"JSON schema jawab ki keys aur types lazmi banata hai."} },
     { "term": "Prompt injection", "text": {"en":"Text in data tries to give orders. Treat data as data and use Prompt Shields.","ro":"Data ka text hukm dene ki koshish karta hai. Data ko data samjhein aur Prompt Shields lagayein."} }
   ],
+  "diagrams": ["prompt-anatomy"],
   "example": {
     "title": {"en":"Example: from weak to strong","ro":"Misaal: kamzor se mazboot"},
     "text": {"en":"Weak: \"Summarize this.\" The strong version sets the role, audience, length, format and limits:","ro":"Kamzor: \"Summarize this.\" Mazboot shakal role, parhne wale, lambai, format aur hadein batati hai:"},

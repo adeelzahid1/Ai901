@@ -11,6 +11,8 @@ export interface NoteTopic {
   title: LessonText;
   text: LessonText[];
   flows?: { title: LessonText; steps: FlowStep[] }[];
+  /** Ids from diagrams.ts. */
+  diagrams?: string[];
   terms?: { term: LessonText; text: LessonText }[];
   code?: string;
 }
@@ -23,6 +25,8 @@ export interface Note {
   main: LessonText;
   explain: LessonText[];
   flow?: { title: LessonText; steps: FlowStep[] };
+  /** Ids from diagrams.ts. The first one is the main picture of the skill. */
+  diagrams: string[];
   deep: LessonText[];
   topics?: NoteTopic[];
   how: LessonText[];

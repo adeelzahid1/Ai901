@@ -16,6 +16,7 @@
       { "title": {"en":"Decode and play","ro":"Decode aur chalayein"} }
     ]
   },
+  "diagrams": ["voice-ways"],
   "deep": [
     {"en":"Choose the way by three questions. Is it live? Then Realtime API. Do you need a transcript or your own text model in between? Then the chain with Speech. Is it one recording and a quick answer? Then an audio chat model. Audio tokens cost more than text tokens, so long recordings are often cheaper through transcription.","ro":"Teen sawalon se raasta chunein. Live hai? To Realtime API. Transcript ya beech mein apna text model chahiye? To Speech wala silsila. Ek recording aur jaldi jawab? To audio chat model. Audio tokens text tokens se mehnge hain, is liye lambi recordings aksar transcription se sasti parti hain."},
     {"en":"Spoken input is informal: pauses, corrections, background voices. Tell the model in the system message to ask back when it did not understand, to keep spoken answers short and to repeat numbers.","ro":"Boli hui baat ghair rasmi hoti hai: waqfe, islaah, peeche ki awaazein. System message mein model ko batayein ke samajh na aaye to dobara poochhe, bole gaye jawab chhote rakhe aur numbers dohraye."}

@@ -17,7 +17,7 @@
 }
 .chip.strong {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .stem {
   margin: 0;

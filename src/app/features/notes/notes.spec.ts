@@ -89,11 +89,12 @@ describe('Notes', () => {
   it('opens the first note, lists all skills and shows the requested one', async () => {
     await fixture.whenStable();
     expect(el().querySelector('h1')?.textContent).toContain('Fairness');
-    expect(el().querySelectorAll('.sidebar a').length).toBe(SKILLS.length + 3);
+    expect(el().querySelectorAll('.sidebar a').length).toBe(SKILLS.length + 4);
     expect(el().querySelectorAll('.sidebar h3').length).toBe(SECTIONS.length);
     fixture.componentRef.setInput('n', 'genai-how');
     await fixture.whenStable();
     expect(el().querySelector('h1')?.textContent).toContain('How generative models work');
+    expect(el().querySelector('app-diagram figcaption')?.textContent).toContain('one token at a time');
     expect(el().querySelector('app-flow-diagram')?.querySelectorAll('li').length).toBe(5);
     expect([...el().querySelectorAll('.topic h2')].map((h) => h.textContent?.trim())).toContain('The RAG pipeline in detail');
     expect(el().querySelector('.sidebar a.active')?.textContent).toContain('How generative models work');

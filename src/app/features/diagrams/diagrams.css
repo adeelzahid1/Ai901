@@ -1,0 +1,37 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: end;
+  justify-content: space-between;
+}
+.lead {
+  margin: 0;
+  max-width: 70ch;
+}
+.field {
+  flex: 0 1 340px;
+}
+.group {
+  margin-top: 28px;
+}
+.group h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+.group h2 a:hover {
+  text-decoration: underline;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr));
+  gap: 0 20px;
+  align-items: start;
+}
+article {
+  min-width: 0;
+  break-inside: avoid;
+}
+article > a {
+  font-size: 0.92rem;
+}

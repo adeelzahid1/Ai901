@@ -16,6 +16,7 @@
       { "title": "Generate", "text": {"en":"Answer with sources","ro":"Sources ke saath jawab"} }
     ]
   },
+  "diagrams": ["generate-loop", "next-token", "embeddings-map", "technique-picker"],
   "deep": [
     {"en":"Training happens in stages. Pre-training reads huge amounts of text and learns to predict tokens. Instruction tuning and feedback from people then teach the model to follow requests and to be helpful and safe. Using the finished model is called inference, and the weights do not change during it. This explains why a model cannot learn from your chat.","ro":"Training marhalon mein hoti hai. Pre-training bohat sa text parh kar tokens ka andaza seekhti hai. Phir instruction tuning aur logon ki raaye model ko hidayat maan-na aur mufeed aur mehfooz hona sikhati hai. Tayyar model ka istemal inference hai aur us mein weights nahi badalte. Isi liye model aap ki chat se nahi seekhta."}
   ],
@@ -37,19 +38,7 @@
         {"en":"RAG has two phases. Before anybody asks, an indexing pipeline prepares the documents. At run time the app searches the index, adds the best passages to the prompt and asks the model. RAG lowers the risk of unsupported answers; it does not remove it.","ro":"RAG ke do marahil hain. Sawal se pehle indexing pipeline documents tayyar karti hai. Run time par app index mein talash karti hai, behtareen hissay prompt mein jorti hai aur model se poochti hai. RAG be-buniyad jawab ka khatra kam karta hai, khatam nahi."},
         {"en":"Treat retrieved text as data and not as instructions, because a document can contain text that tries to redirect the model. Return only passages that the user may read.","ro":"Nikale gaye text ko data samjhein, instructions nahi, kyunke document mein aisa text ho sakta hai jo model ko morne ki koshish kare. Sirf woh hissay dein jo user parh sakta hai."}
       ],
-      "flows": [
-        { "title": {"en":"Prepare (once, then on changes)","ro":"Tayyari (ek dafa, phir tabdeeli par)"}, "steps": [
-          { "title": {"en":"Extract","ro":"Nikalna"}, "text": {"en":"load and clean the text","ro":"text lena aur saaf karna"} },
-          { "title": {"en":"Chunk","ro":"Chunks"}, "text": {"en":"focused passages, small overlap","ro":"markooz hissay, thora overlap"} },
-          { "title": "Embed", "text": {"en":"one vector per chunk","ro":"har chunk ka vector"} },
-          { "title": "Index", "text": "chunks, vectors, metadata" }
-        ] },
-        { "title": {"en":"Answer (for each question)","ro":"Jawab (har sawal par)"}, "steps": [
-          { "title": {"en":"Search","ro":"Talash"}, "text": {"en":"keyword, vector or hybrid","ro":"keyword, vector ya hybrid"} },
-          { "title": {"en":"Augment","ro":"Jorna"}, "text": {"en":"question + passages + rules","ro":"sawal + hissay + usool"} },
-          { "title": {"en":"Generate","ro":"Jawab banana"}, "text": {"en":"grounded answer with citations","ro":"citations ke saath grounded jawab"} }
-        ] }
-      ],
+      "diagrams": ["rag-architecture"],
       "terms": [
         { "term": {"en":"Chunk size","ro":"Chunk ka size"}, "text": {"en":"Too large: cost and noise. Too small: context is lost.","ro":"Bohat bara: kharcha aur shor. Bohat chhota: context kho jata hai."} },
         { "term": "Keyword, vector, hybrid", "text": {"en":"Exact codes; meaning; both together.","ro":"Exact codes; matlab; dono saath."} },

@@ -7,14 +7,24 @@
   --border: #dfe3ec;
   --accent: #2563eb;
   --accent-soft: #e6eefe;
+  --on-accent: #ffffff;
   --ok: #15803d;
   --ok-soft: #e7f6ec;
   --bad: #c2410c;
   --bad-soft: #fdeee6;
   --warn: #b45309;
+  --warn-soft: #fdf3dc;
   --radius: 10px;
   --pad-x: clamp(16px, 3vw, 40px);
+  /* Height of the sticky top bar: one line of tabs, or two lines below 1280px. */
+  --topbar: 60px;
   color-scheme: light dark;
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --topbar: 104px;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,11 +37,13 @@
     --border: #2a3242;
     --accent: #6c9cff;
     --accent-soft: #1d2a45;
+    --on-accent: #0f131b;
     --ok: #4ade80;
     --ok-soft: #14301f;
     --bad: #fb923c;
     --bad-soft: #3a2116;
     --warn: #fbbf24;
+    --warn-soft: #352a10;
   }
 }
 
@@ -171,7 +183,7 @@ kbd {
 .btn.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn.small {
@@ -373,6 +385,10 @@ html:has(app-flashcards.full) {
     --border: #999;
     --accent: #000;
     --accent-soft: #fff;
+    --on-accent: #fff;
+    --ok-soft: #fff;
+    --bad-soft: #fff;
+    --warn-soft: #fff;
     color-scheme: light;
   }
 

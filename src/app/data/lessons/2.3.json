@@ -12,6 +12,7 @@
     { "term": {"en":"Reading Python","ro":"Python parhna"}, "text": {"en":"Lists start at 0, dictionaries are read by key, f-strings insert values, indentation shows what repeats. The note of this skill has an example of each.","ro":"Lists 0 se shuru hoti hain, dictionaries key se parhi jati hain, f-strings value rakhti hain, indentation batati hai kya dohrata hai. Is skill ke note mein har ek ki misaal hai."} },
     { "term": {"en":"Three endpoints","ro":"Teen endpoints"}, "text": {"en":"/api/projects/ for AIProjectClient, /openai/v1/ for the OpenAI client, cognitiveservices for tools.","ro":"/api/projects/ AIProjectClient ke liye, /openai/v1/ OpenAI client ke liye, cognitiveservices tools ke liye."} }
   ],
+  "diagrams": ["chat-lanes", "chat-history"],
   "example": {
     "title": {"en":"Example: a complete client","ro":"Misaal: mukammal client"},
     "text": {"en":"Ten lines are enough. The second call knows the first one because of previous_response_id.","ro":"Das lines kaafi hain. Doosri call previous_response_id ki wajah se pehli ko janti hai."},

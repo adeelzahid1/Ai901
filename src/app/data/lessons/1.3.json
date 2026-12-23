@@ -13,6 +13,7 @@
     { "term": {"en":"Two groups of models","ro":"Models ke do groups"}, "text": {"en":"Sold directly by Azure: Microsoft terms and service level agreements. Partners and community: other vendors and open source.","ro":"Sold directly by Azure: Microsoft ki terms aur service level agreements. Partners and community: doosre vendors aur open source."} },
     { "term": {"en":"Life of a model","ro":"Model ki zindagi"}, "text": {"en":"Preview, generally available, deprecated (closed to new customers), retired (410 Gone).","ro":"Preview, generally available, deprecated (naye customers ke liye band), retired (410 Gone)."} }
   ],
+  "diagrams": ["deployment-matrix", "sampling"],
   "example": {
     "title": {"en":"Example: three apps of one company","ro":"Misaal: ek company ki teen apps"},
     "text": {"en":"A chat for customers with changing traffic uses Global Standard. A call assistant with steady load and strict latency uses Provisioned. The monthly summary of 300,000 reports uses Global Batch. All three can use the same model.","ro":"Customers ka chat jis ka traffic badalta hai Global Standard istemal karta hai. Yaksan load aur sakht latency wala call assistant Provisioned. 300,000 reports ka mahana khulasa Global Batch. Teenon ek hi model istemal kar sakte hain."}

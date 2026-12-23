@@ -15,6 +15,7 @@
       { "title": {"en":"Check","ro":"Jaanch"}, "text": {"en":"Confidence, people","ro":"Confidence, insan"} }
     ]
   },
+  "diagrams": ["invoice-stages", "confidence-gate"],
   "deep": [
     {"en":"Grounding is the reason extraction can be trusted. Each extracted value points to its source: a region on a page, a sentence, a time in the recording. A reviewer clicks on the value and sees the evidence, which takes seconds instead of minutes. Values without evidence, such as a generated summary, need another check, for example a comparison with the original text.","ro":"Grounding ki wajah se extraction par bharosa hota hai. Har nikali gayi value apne source ki taraf ishara karti hai: page ka hissa, jumla, recording ka waqt. Review karne wala value par click kar ke saboot dekhta hai, minute ke bajaye second lagte hain. Jin values ka saboot nahi, jaise generate kiya khulasa, un ki alag jaanch chahiye, jaise asal text se muqabla."},
     {"en":"Straight-through processing means that a document goes through without a person. The share of such documents is the business value of a solution, and the threshold controls it: higher threshold, more review, fewer mistakes.","ro":"Straight-through processing ka matlab document baghair insan ke guzar jaye. Aise documents ka hissa hal ki karobari qeemat hai, aur had usay control karti hai: zyada had, zyada review, kam ghaltiyan."}

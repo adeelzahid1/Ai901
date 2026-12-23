@@ -13,6 +13,9 @@
     @for (p of n.explain; track $index) {
       <p>{{ language.pick(p) }}</p>
     }
+    @if (n.diagrams[0]; as id) {
+      <app-diagram [id]="id" />
+    }
     @if (n.flow; as f) {
       <app-flow-diagram [title]="f.title" [steps]="f.steps" />
     }
@@ -20,6 +23,9 @@
     <h2>{{ t.deep }}</h2>
     @for (p of n.deep; track $index) {
       <p>{{ language.pick(p) }}</p>
+    }
+    @for (id of n.diagrams.slice(1); track id) {
+      <app-diagram [id]="id" />
     }
 
     @for (topic of n.topics ?? []; track $index) {
@@ -30,6 +36,9 @@
         }
         @for (f of topic.flows ?? []; track $index) {
           <app-flow-diagram [title]="f.title" [steps]="f.steps" />
+        }
+        @for (id of topic.diagrams ?? []; track id) {
+          <app-diagram [id]="id" />
         }
         @if (topic.code) {
           <pre class="code" tabindex="0">{{ topic.code }}</pre>

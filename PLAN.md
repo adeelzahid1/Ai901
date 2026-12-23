@@ -1,6 +1,6 @@
 # Plan
 
-Phases 0-22 are done (0-7: portal, 1,065 questions, accuracy review, CI/CD, Roman Urdu). Phases 8-18 come from
+Phases 0-23 are done (0-7: portal, 1,065 questions, accuracy review, CI/CD, Roman Urdu). Phases 8-18 come from
 a review of the portal from a teacher's point of view. Every step ends with validation, unit tests, a
 build, a browser check, a commit and a check of the live site.
 
@@ -111,3 +111,10 @@ instead of Grounding with Bing Search. The dashboard shows the date of the last 
 
 The cheat sheet became a top-bar tab with a language switch (English, Roman Urdu, both), section and keyword filters,
 presets, core concepts, exam-day tips, a glossary and tables for endpoints and the model lifecycle.
+
+## Phase 23 - Diagrams (done)
+
+42 diagrams (`src/app/data/diagrams/`) of 13 kinds for all 29 skills and 14 lessons, a `/diagrams` page with every diagram
+by section, the main diagram in the short note below an answer, and diagram text in the search. Before that, 20 notes had
+a plain row of boxes, and 9 notes and all lessons had nothing. Also fixed: the top bar no longer takes three rows and no
+longer covers the first links of the sidebars, and the text on primary buttons is readable in dark mode.

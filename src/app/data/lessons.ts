@@ -11,6 +11,8 @@ export interface Lesson {
   lab?: string;
   intro: LessonText;
   concepts: { term: LessonText; text: LessonText }[];
+  /** Ids from diagrams.ts. */
+  diagrams: string[];
   example: { title: LessonText; text: LessonText; code?: string };
   /** "Which one when" table. */
   table: { title: LessonText; head: LessonText[]; rows: LessonText[][] };

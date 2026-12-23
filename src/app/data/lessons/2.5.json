@@ -13,6 +13,7 @@
     { "term": "Voice Live", "text": {"en":"One managed API for spoken conversations in place of three connected services.","ro":"Teen juri services ki jagah bole gaye guftagu ki ek managed API."} },
     { "term": "Azure Language MCP server", "text": {"en":"Gives an agent predictable text analysis as a tool.","ro":"Agent ko tool ke taur par yaqeeni text analysis deta hai."} }
   ],
+  "diagrams": ["voice-ways", "speech-events"],
   "example": {
     "title": {"en":"Example: sentiment of two reviews","ro":"Misaal: do reviews ka sentiment"},
     "text": {"en":"Each document has its own result or error, in the same order as the input.","ro":"Har document ka apna nateeja ya error hota hai, input ki tarteeb mein."},

@@ -6,15 +6,7 @@
     {"en":"Stored data stays in the chosen Azure geography for every type; the difference is where prompts are processed. Microsoft recommends to start with Global Standard, because it has the newest models, the lowest price and the highest quota.","ro":"Mehfooz data har type mein chuni hui Azure geography mein rehta hai; farq ye hai ke prompts kahan process hote hain. Microsoft Global Standard se shuru karne ka kehta hai, kyunke us mein naye models, sab se kam qeemat aur sab se zyada quota hai."},
     {"en":"Parameters: temperature and top_p control variety (change one of them), max output tokens cuts the length, stop sequences end the text, and frequency and presence penalties reduce repetition. Reasoning models use reasoning effort instead and do not accept every sampling parameter.","ro":"Parameters: temperature aur top_p variety control karte hain (ek badlein), max output tokens lambai kaat deta hai, stop sequences text khatam karti hain, aur frequency aur presence penalties dohrao kam karti hain. Reasoning models reasoning effort istemal karte hain aur har sampling parameter qabool nahi karte."}
   ],
-  "flow": {
-    "title": {"en":"Choose a deployment type","ro":"Deployment type chunna"},
-    "steps": [
-      { "title": {"en":"Urgent?","ro":"Fauri?"}, "text": {"en":"No → Batch","ro":"Nahi → Batch"} },
-      { "title": {"en":"Data limits?","ro":"Data ki had?"}, "text": "Zone → Data Zone; geography → Standard" },
-      { "title": {"en":"Steady high load?","ro":"Mustaqil zyada load?"}, "text": {"en":"Yes → Provisioned","ro":"Haan → Provisioned"} },
-      { "title": {"en":"Otherwise","ro":"Warna"}, "text": "Global Standard" }
-    ]
-  },
+  "diagrams": ["deployment-matrix", "sampling"],
   "deep": [
     {"en":"Capacity is a number per deployment. With --sku-capacity 20 a standard deployment gets 20,000 tokens per minute, taken from the quota of the subscription. A requests-per-minute limit is set with it. When an app grows, you raise the capacity, spread the load or move to provisioned throughput.","ro":"Capacity har deployment ka number hai. --sku-capacity 20 se standard deployment ko fi minute 20,000 tokens milte hain, jo subscription ke quota se aate hain. Is ke saath requests-per-minute ki had bhi lagti hai. App barhe to capacity barhayein, load baantein ya provisioned throughput par jayein."}
   ],

@@ -90,6 +90,8 @@ describe('Lessons', () => {
       expect(el().querySelectorAll('dt').length).toBe(6);
       expect(el().querySelector('table')?.textContent).toContain('Accountability');
       expect(el().textContent).toContain('Exam traps');
+      expect(el().textContent).toContain('In pictures');
+      expect(el().querySelector('app-diagram figure')?.textContent).toContain('Accountability');
       TestBed.inject(Language).set('ro');
       await fixture.whenStable();
       expect(el().textContent).toContain('Exam ke dhokay');

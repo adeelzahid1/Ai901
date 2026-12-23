@@ -5,16 +5,7 @@
     {"en":"The exam uses six groups: generative AI creates content, agentic AI acts with tools, text analysis finds facts in text, speech converts between audio and text, computer vision understands pictures, and information extraction turns files into fields.","ro":"Exam mein chhe group hain: generative AI content banata hai, agentic AI tools se kaam karta hai, text analysis text mein maloomat dhoondta hai, speech audio aur text badalta hai, computer vision tasveerein samajhta hai, aur information extraction files ko fields banata hai."},
     {"en":"Agentic AI is the newest group. An agent gets a goal, plans steps, calls tools such as a calendar or a database, looks at the result and continues until the goal is reached. A chatbot that only answers is generative AI.","ro":"Agentic AI sab se naya group hai. Agent ko maqsad milta hai, woh qadam plan karta hai, calendar ya database jaise tools call karta hai, nateeja dekhta hai aur maqsad tak chalta rehta hai. Sirf jawab dene wala chatbot generative AI hai."}
   ],
-  "flow": {
-    "title": {"en":"The loop of an agent","ro":"Agent ka silsila"},
-    "steps": [
-      { "title": {"en":"Goal","ro":"Maqsad"} },
-      { "title": "Plan", "text": {"en":"Next step","ro":"Agla qadam"} },
-      { "title": {"en":"Act","ro":"Kaam"}, "text": {"en":"Call a tool","ro":"Tool call"} },
-      { "title": {"en":"Observe","ro":"Dekhna"}, "text": {"en":"Read the result","ro":"Nateeja parhna"} },
-      { "title": {"en":"Repeat or finish","ro":"Dohrana ya khatam"} }
-    ]
-  },
+  "diagrams": ["agent-loop", "workload-map"],
   "deep": [
     {"en":"Prediction workloads also exist: regression predicts a number, classification predicts a category, clustering groups similar items. In this exam they appear mostly as wrong answers next to the generative and perception workloads, so you should recognize that a price forecast is not generative AI.","ro":"Prediction workloads bhi hote hain: regression number, classification category batata hai, clustering milti cheezein group karta hai. Is exam mein ye zyada tar ghalat jawab ke tor par aate hain, is liye pehchanein ke qeemat ki peshgoi generative AI nahi."},
     {"en":"A good way to think about an agent is a new colleague. It needs a task description (instructions), tools, limits, and somebody who checks important actions. The more it may do alone, the more you need approval steps, logs and least privilege.","ro":"Agent ko naye colleague ki tarah sochein. Usay kaam ki tafseel (instructions), tools, hadein, aur aham kaam check karne wala chahiye. Jitna woh akela kar sakta hai, utni hi manzoori, logs aur kam se kam ikhtiyar chahiye."}

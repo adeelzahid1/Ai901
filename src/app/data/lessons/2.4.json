@@ -13,6 +13,7 @@
     { "term": "Foundry IQ", "text": {"en":"Knowledge bases on Azure AI Search that several agents use through MCP; agentic retrieval returns citations.","ro":"Azure AI Search par knowledge bases jinhein kai agents MCP se istemal karte hain; agentic retrieval citations deti hai."} },
     { "term": "Voice agent", "text": {"en":"Listens, reasons, speaks. Turn detection decides when the caller has finished.","ro":"Sunta, sochta, bolta hai. Turn detection tay karti hai caller ki baat kab khatam hui."} }
   ],
+  "diagrams": ["agent-anatomy", "function-calling"],
   "example": {
     "title": {"en":"Example: client for an agent","ro":"Misaal: agent ki client app"},
     "text": {"en":"The client holds no instructions and no model name. Both belong to the agent.","ro":"Client mein na instructions hain na model ka naam. Dono agent ke paas hain."},

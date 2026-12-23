@@ -15,6 +15,7 @@
     { "term": {"en":"Vision transformer and diffusion","ro":"Vision transformer aur diffusion"}, "text": {"en":"ViT relates image patches with attention. Diffusion removes noise step by step to create a picture.","ro":"ViT image patches ko attention se jorta hai. Diffusion qadam ba qadam noise hata kar tasveer banati hai."} },
     { "term": {"en":"OCR and field extraction","ro":"OCR aur field extraction"}, "text": {"en":"OCR finds the text, field extraction finds its meaning, normalization gives one format.","ro":"OCR text dhoondta hai, field extraction us ka matlab, normalization ek format deti hai."} }
   ],
+  "diagrams": ["vision-tasks", "diffusion", "invoice-stages"],
   "example": {
     "title": {"en":"Example: one street photo","ro":"Misaal: sarak ki ek tasveer"},
     "text": {"en":"Classification: \"street\". Detection: three cars, each with a box. OCR: \"Bakery\". Caption: \"a narrow street with parked cars\". A multimodal model answers \"Is the bakery open?\" from the sign.","ro":"Classification: \"street\". Detection: teen gaariyan, har ek ka box. OCR: \"Bakery\". Caption: \"a narrow street with parked cars\". Multimodal model sign dekh kar \"Is the bakery open?\" ka jawab deta hai."}

@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component, PendingTasks, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { Language } from '../../core/language';
 import { Note, loadNote } from '../../data/notes';
+import { Diagram } from '../diagram/diagram';
 
 /**
- * The short part of a skill note below an answer. It opens in place, so a running test is not left;
+ * The short part of a skill note with its main diagram, below an answer. It opens in place, so a running test is not left;
  * the full note opens in a new tab.
  */
 @Component({
   selector: 'app-note-peek',
+  imports: [Diagram],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let t = language.ui().notePeek;
@@ -20,6 +22,9 @@ import { Note, loadNote } from '../../data/notes';
           <p class="main">{{ language.pick(n.main) }}</p>
           @for (p of n.explain; track $index) {
             <p>{{ language.pick(p) }}</p>
+          }
+          @defer {
+            <app-diagram [id]="n.diagrams[0]" />
           }
           @for (c of n.compare; track $index) {
             <p><strong>{{ language.pick(c.terms) }}:</strong> {{ language.pick(c.text) }}</p>
@@ -45,6 +50,10 @@ import { Note, loadNote } from '../../data/notes';
     }
     p {
       margin: 0 0 8px;
+    }
+    app-diagram {
+      display: block;
+      margin-bottom: 12px;
     }
     .main {
       font-weight: 600;

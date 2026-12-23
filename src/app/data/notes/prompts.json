@@ -6,16 +6,7 @@
     {"en":"Techniques build on each other. Zero-shot: only instructions. Few-shot: a few examples of input and ideal output. Delimiters separate instructions and data. Step-by-step instructions help with complex tasks. Grounding gives the source text. Structured outputs force a JSON schema.","ro":"Techniques ek doosre par banti hain. Zero-shot: sirf hidayat. Few-shot: input aur ideal output ki chand misalein. Delimiters hidayat aur data alag karte hain. Qadam ba qadam hidayat mushkil kaam mein madad karti hai. Grounding source text deti hai. Structured outputs JSON schema lazmi karte hain."},
     {"en":"Data can contain orders (\"ignore the rules\"). This is prompt injection. Say that text between the delimiters is data, limit what the app can do, and turn on Prompt Shields.","ro":"Data mein hukm ho sakte hain (\"usool nazar andaz karo\"). Ye prompt injection hai. Likhein ke delimiters ke beech ka text data hai, app ke ikhtiyar mehdood karein, aur Prompt Shields on karein."}
   ],
-  "flow": {
-    "title": {"en":"Improve a prompt","ro":"Prompt behtar karna"},
-    "steps": [
-      { "title": {"en":"Write","ro":"Likhein"}, "text": {"en":"Role, task, format","ro":"Role, kaam, format"} },
-      { "title": "Test", "text": {"en":"Real and hard cases","ro":"Asal aur mushkil cases"} },
-      { "title": {"en":"Find the pattern","ro":"Pattern dhoondein"}, "text": {"en":"What goes wrong?","ro":"Kya ghalat hota hai?"} },
-      { "title": {"en":"Change one thing","ro":"Ek cheez badlein"}, "text": {"en":"Rule, example, data","ro":"Usool, misaal, data"} },
-      { "title": {"en":"Test again","ro":"Dobara test"} }
-    ]
-  },
+  "diagrams": ["prompt-anatomy", "prompt-loop"],
   "deep": [
     {"en":"Position matters a little: put the most important rule early and repeat it at the end of a long prompt. Cue the answer by starting it, for example \"Summary:\" or an opening brace for JSON. Keep facts and instructions apart so a later change is easy. Save good prompts with their test cases, because a new model version can need small changes.","ro":"Jagah ka thora asar hai: sab se aham usool shuru mein likhein aur lambe prompt ke aakhir mein dohrayein. Jawab ka ishara shuru kar ke dein, jaise \"Summary:\" ya JSON ki opening brace. Haqaiq aur hidayat alag rakhein taake badalna aasan ho. Ache prompts test cases ke saath save karein, kyunke naye model version mein choti tabdeeli lag sakti hai."}
   ],
